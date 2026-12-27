@@ -87,7 +87,8 @@ class SafeText(unittest.TestCase):
 
     def test_markdown_cell_has_no_bare_links(self):
         for text in ("Join us: https://discord.gg/abc", "See www.example.com today", "Mail me@example.com",
-                     "ftp://files.example.org/x"):
+                     "ftp://files.example.org/x", "_https://x.com", "_www.x.com", "https:a@b.co//x.com",
+                     "HTTPS://X.COM", "*www.x.com*", "a@b@c.com"):
             out = build.md_text(text)
             self.assertIsNone(re.search(r"://|www\.|@\w", out), out)
         self.assertEqual(build.md_text("RE anything. Discord: https://discord.gg/reatools"), "RE anything. Discord")
