@@ -33,10 +33,10 @@ Skills are spreading fast: thousands of repos for Claude Code, Codex, Gemini, Cu
 
 <!-- live:start -->
 <table><tr>
-<td align="center" width="25%">📦<br><b><big>3,523</big></b><br><sub>repos with 50+ stars</sub></td>
+<td align="center" width="25%">📦<br><b><big>3,525</big></b><br><sub>repos with 50+ stars</sub></td>
 <td align="center" width="25%">⭐<br><b><big>6.8M</big></b><br><sub>stars in total</sub></td>
-<td align="center" width="25%">🤖<br><b><big>2,925</big></b><br><sub>target Claude</sub></td>
-<td align="center" width="25%">🌱<br><b><big>218</big></b><br><sub>new in the last 30 days</sub></td>
+<td align="center" width="25%">🤖<br><b><big>2,926</big></b><br><sub>target Claude</sub></td>
+<td align="center" width="25%">🌱<br><b><big>219</big></b><br><sub>new in the last 30 days</sub></td>
 </tr></table>
 
 <sub>🕒 Updated December 27, 2026</sub>

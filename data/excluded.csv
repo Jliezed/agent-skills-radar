@@ -1,20 +1,20 @@
 repo,stars,skill_files,description
-reactive-resume/reactive-resume,46995,2,"A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!"
+reactive-resume/reactive-resume,46997,2,"A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!"
 eclipse-theia/theia,21859,2,"Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutral AI harness platform, and powers the AI-native Theia IDE."
 alibaba/zvec,16369,0,"A lightweight, lightning-fast, in-process vector database"
 YaoApp/yao,8412,0,"✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted."
 xixu-me/xget,8224,0,"Ultra-high-performance, secure, all-in-one acceleration engine for developer resources"
 ikaijua/Awesome-AITools,6479,0,This repo collects awesome AI tools. Welcome everyone to recommend more awesome AI tools together!
-dembrandt/dembrandt,4371,0,"Extract any website's design system in one command: DESIGN.md, design tokens, shadcn/ui and Tailwind themes. CLI and MCP server."
-reacher-z/Awesome-REA,4296,0,"Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese."
+dembrandt/dembrandt,4372,0,"Extract any website's design system in one command: DESIGN.md, design tokens, shadcn/ui and Tailwind themes. CLI and MCP server."
+reacher-z/Awesome-REA,4297,0,"Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese."
 Misakago/langcore-live2d-studio,4150,1,LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台
 Natively-AI-assistant/natively-cluely-ai-assistant,3612,0,"Natively: open-source real-time AI meeting assistant, interview copilot and note taker for Mac and Windows. No bot in the call. Free with your own API keys (BYOK) or local models. Best alternative to Cluely, Final Round AI, Interview Coder, Parakeet AI, LockedIn AI, Verve AI, Sensei AI, Granola, Otter, Fathom, Fireflies, Jamie, Krisp and Hedy AI."
 MARKTECHPOST-AI-MEDIA-INC/AI-Agents-Projects-Tutorials,2967,0,"Multi-agent systems, memory, planning, reasoning loops"
 Mahanaicoach/google-maps-scraper-kit,2920,1,"Free, open-source Google Maps scraper for lead generation. Extract business emails, phone numbers, websites, ratings and social links (Instagram, Facebook, LinkedIn, TikTok, YouTube, X) to CSV. No API key, runs locally. 2,068 leads in 19 min from one home IP. Flags who already pays for Meta or Google ads."
 fengyiqicoder/awesome-fable-5.2,2745,0,"Games, 3D worlds and web pages built with Claude Fable 5.2 that you can actually open — 309 live works (every link checked) + 179 video demos, each with a GIF preview and creator credit. Updated daily."
-morluto/awesome-reverse-engineering,2725,0,"Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols."
+morluto/awesome-reverse-engineering,2726,0,"Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols."
 kevinluosl/deepbot,2613,0,"DeepBot is a system-level AI assistant built for both personal productivity and enterprise workflows — one-click setup, seamless experience, and native Feishu integration."
-NVIDIA-Omniverse/usd-brep,2241,20,USD BRep is a standalone C++ and Python library for NURBS-based boundary representation (BRep) CAD solid modeling
+NVIDIA-Omniverse/usd-brep,2242,20,USD BRep is a standalone C++ and Python library for NURBS-based boundary representation (BRep) CAD solid modeling
 AgentDock/AgentDock,1791,0,Build Anything with AI Agents
 alookai/alook,1709,0,Multi-Agent Collaboration for Team and Friends
 agentplugins/agent-plugins-spec,1555,0,Agent Plugins — An open standard for packaging agent extensions as distributable plugins
@@ -84,7 +84,7 @@ thebodytheory01-commits/final-round-ai-desktop,165,0,"Final Round AI Desktop: Re
 SwapnaliKanade/trion-protocol,164,0,TRION Protocol: Portable Self-Verifying Behavioral Identity System for Desktop
 sligter/OnePagent,164,0,One Page Agent.The browser-native workbench that lives in One Page.
 aofp/yume,155,0,"Native desktop UI for Claude Code with orchestration, streaming, background agents, and multi-provider support. Built with Tauri + React."
-dashjoin/platform,154,0,"Build the software you need with AI, on an open ontology of your data. Verifiable agentic engineering, open source."
+dashjoin/platform,155,0,"Build the software you need with AI, on an open ontology of your data. Verifiable agentic engineering, open source."
 NarratorAI-Studio/narrator-ai-cli,150,1,AI 解说大师 — CLI 客户端；用于终端调用视频解说生成 API
 hyqibot/A-share-Ai,138,0,幻银量化A股阿法狗AlphaHYQi，100%由ai自主驱动的实盘交易机器。接入自产龙虾iClaw，手机端一句话控制四大模型同时干活。获取方法：前往https://hyqibot.com/card-shop.html 捐赠相应期限的服务卡*2即可获得，另有训练好的权重可洽。 A股Ai炒股大赛历史排行（模拟基金）：https://hyqibot.github.io/A-share-Ai/reports/report.html A股Ai炒股大赛历史排行（全市场）：https://hyqibot.github.io/A-share-Ai/reportsall/report.html 实时播报：https://hyqibot.github.io/A-share-Ai
 developer-hq/DevAtlas,137,0,"Local-first open-source cockpit for orchestrating parallel Claude Code, Codex & Antigravity CLI sessions on an infinite canvas. Features a 2-level context bus, circuit-style A2A handoffs with safety hooks, Gantt execution timeline & unified inbox."
@@ -117,14 +117,14 @@ omergocmen/vibe-coder-kit,104,12,
 woldann/exoproc,104,1,"TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation."
 deancourse/git-worktree-demo,104,5,一站式業務管理平台，助你掌控銷售線、提升成交率。
 JoaquinWaluk600227/virtual-card-usdt-security-auditing-red-team-ai-agents-vcc,104,0,Autonomous Security & Red-Teaming Agents: Zero-Trust Billing Isolation via USDT Virtual Cards (VCC)
-dcefferty/OpenGEO,98,1,"An open, reproducible, causal benchmark for Generative Engine Optimization: does changing a page actually change whether an AI answer engine cites it?"
+dcefferty/OpenGEO,100,1,"An open, reproducible, causal benchmark for Generative Engine Optimization: does changing a page actually change whether an AI answer engine cites it?"
 FareedKhan-dev/claude-code-staff-engineer,98,0,Building a Senior Staff Engineer with Sub-Agent Teams in Claude Code
 BennettSchwartz/membrane,97,0,"A selective learning and memory substrate for agentic systems — typed, revisable, decayable memory with competence learning and trust-aware retrieval."
 ahmedaydinmustafa6767-sketch/coregold-usdt-vcc-ai-subscriptions-chatgpt-claude-cursor-gemini-grok-guide,96,0,ChatGPT Plus/Pro、Claude Pro、Cursor Pro、Gemini Advanced 与 Grok Super 全球主流 AI 工具一卡全打通——结合 CoreGold AI 订阅主题海报，拆解海外 AI 会员首绑过检、自动续费防中断以及多工具分卡管理的实战技巧。
 nevertoday/xxd-pstack,95,0,"Your AI says “fixed” and it's still broken. pstack makes it try its own work first. A plain-language guide to pstack for Claude Code, Cursor and Codex: start with no coding, in 10 languages."
 ai-for-developers/awesome-claude,94,0,"A curated list of awesome cloud computing resources, services, frameworks, and tools."
-shamspias/reins,92,0,"A lightweight agent harness you bolt onto your app so an LLM can operate it — safely, and cheaply."
 CloudChef/atlasclaw,92,0,AtlasClaw is an enterprise agent framework supporting mutliple users and multi system integration.
+shamspias/reins,92,0,"A lightweight agent harness you bolt onto your app so an LLM can operate it — safely, and cheaply."
 malevrigns/atlas-agent-control-plane,92,0,"AtlasAgent - an auditable AI agent control plane: evidence-backed memory, governed tool runtime, checkpoint DAG recovery, and a 55-chapter engineering tutorial. FastAPI / Next.js PWA / Textual TUI"
 DevOpsAIguru123/awesome-agentic-devops,90,0,"Curated + scored map of official MCP servers and agents for DevOps, Cloud, SRE, and Platform Engineering — every entry rated on production access, approval gates, and audit evidence."
 victorcuscahua1974-afk/coregold-usdt-vcc-google-gemini-agent-for-business-workspace-billing-guide,90,0,谷歌把专门帮企业干活的 Gemini Agent for Business 推向了全球市场，自动串联查资料、写邮件和跑业务流——用大白话拆解外贸团队、工作室和超级个体在开通 Google Workspace 与智能体套餐时，怎么用 CoreGold 虚拟卡 分账控费、防超支。
@@ -153,8 +153,8 @@ azharshkh/customus-credit-api,70,0,AI Image to 3D Mesh Rigging and Roblox Asset 
 FRACerqueira/PromptPlus,68,0,Interactive command-line toolkit for .Net core with powerful controls and commands to create professional console applications.
 oci-landing-zones/oci-landing-zone-operating-entities,68,3,"The OCI Operating Entities Landing Zone is a set of open and secure OCI landing zone blueprints to simplify the onboarding and running of organizations, business units, and subsidiaries into OCI - by customers, partners, or ISVs. Use it to create your own OCI Landing Zone."
 RuochenLyu/apple-health-analyst,66,1,Privacy-conscious Apple Health export analyzer with bilingual health and multi-sport training reports
-VKCOM/create-vk-mini-app,65,0,"Генератор VK Mini Apps на React, Vite и VKUI с готовыми шаблонами и необязательной настройкой MCP-серверов и скиллов для ИИ-агентов."
 Billy1900/Midas,65,0,Compound Engineering Framework for Alpha Feature Research in Quant Finance
+VKCOM/create-vk-mini-app,65,0,"Генератор VK Mini Apps на React, Vite и VKUI с готовыми шаблонами и необязательной настройкой MCP-серверов и скиллов для ИИ-агентов."
 getsynkora/synkora-ai,65,0,"Open-source AI agent platform for building, deploying, and managing AI teammates. Role-based agents (PM, Engineer, Support, Marketing) with custom tools, knowledge bases, and 50+ integrations. Self-hosted, multi-provider LLM support, no vendor lock-in."
 nocompiler-dev/awesome-ai-agent-incidents,62,0,"A curated corpus of incidents, attack vectors, failure modes, and defensive tools for autonomous AI agents."
 KadenMc/work-buddy,61,0,The AI assistant for knowledge workers — a local-first personal-agent runtime built on Claude Code and Obsidian.
