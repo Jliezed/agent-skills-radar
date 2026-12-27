@@ -14,6 +14,7 @@ Run daily by .github/workflows/update.yml, or locally:
 import argparse
 import csv
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -162,11 +163,13 @@ def slim(r):
 
 README_START, README_END = "<!-- live:start -->", "<!-- live:end -->"
 _MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\`*_{}[]()<>#+-!|~"})
+# GitHub turns bare URLs, www. addresses and emails into links even when escaped.
+_AUTOLINK = re.compile(r"\b(?:https?|ftp)://\S+|\bwww\.\S+|[\w.+-]+@[\w-]+\.[\w.-]+", re.I)
 
 
 def md_text(s, limit=None):
     """Third-party text made safe for a Markdown table cell (no links, images or HTML)."""
-    s = " ".join((s or "").split())
+    s = " ".join(_AUTOLINK.sub("", s or "").split()).rstrip(" :-–—·|")
     if limit and len(s) > limit:
         s = s[: limit - 1].rstrip() + "…"
     return s.translate(_MD_SPECIAL)

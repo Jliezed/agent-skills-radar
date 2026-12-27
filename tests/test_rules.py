@@ -85,6 +85,13 @@ class SafeText(unittest.TestCase):
         out = build.md_text("[click](http://evil) <img src=x> | col")
         self.assertIsNone(re.search(r"(?<!\\)[\[\]()<>|]", out), out)  # every special character escaped
 
+    def test_markdown_cell_has_no_bare_links(self):
+        for text in ("Join us: https://discord.gg/abc", "See www.example.com today", "Mail me@example.com",
+                     "ftp://files.example.org/x"):
+            out = build.md_text(text)
+            self.assertIsNone(re.search(r"://|www\.|@\w", out), out)
+        self.assertEqual(build.md_text("RE anything. Discord: https://discord.gg/reatools"), "RE anything. Discord")
+
     def test_markdown_cell_is_truncated(self):
         self.assertEqual(build.md_text("abcdefghij", 5), "abcd…")
 
