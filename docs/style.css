@@ -70,6 +70,15 @@ h1 {
   font-variation-settings: "wdth" 75;
   letter-spacing: -0.02em;
 }
+.star-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+  color: #eef0fa; font-size: 14px; font-weight: 600; white-space: nowrap;
+  border: 1px solid rgba(238, 240, 250, 0.28); border-radius: 999px; padding: 8px 14px;
+  background: rgba(238, 240, 250, 0.06); transition: background 0.15s, border-color 0.15s;
+}
+.star-btn:hover { text-decoration: none; background: rgba(238, 240, 250, 0.14); border-color: rgba(238, 240, 250, 0.5); }
+.star-count { color: var(--star); padding-left: 8px; border-left: 1px solid rgba(238, 240, 250, 0.28); font-variant-numeric: tabular-nums; }
+.star-count[hidden], .star-btn .short { display: none; }
 .lede {
   max-width: 64ch;
   margin: 18px 0 0;
@@ -253,6 +262,10 @@ td .muted { color: var(--slate); }
 @media (max-width: 700px) {
   .wrap { padding: 0 18px; }
   .hero { padding-top: 32px; }
+  .star-btn { padding: 7px 11px; font-size: 13px; gap: 6px; }
+  .star-btn .long { display: none; } /* "Star" and the count on phones */
+  .star-btn .short { display: inline; }
+  .star-count { padding-left: 6px; }
 
   /* filters: search and a Filters button; the rest folds open */
   .filters-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-top: 10px; padding-bottom: 10px; }

@@ -589,6 +589,10 @@ fetch("data/repos.json", { cache: "no-cache" })
       ? `Sorted by Claude (${fmt(c.claude)} repos) and keyword rules (${fmt(c.rules)}). Click to filter.`
       : "Sorted by keyword rules, so some are approximate. Click to filter.";
     const updated = new Date(TODAY).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    if (data.self?.stars) {
+      $("#star-count").textContent = "★ " + compact(data.self.stars);
+      $("#star-count").hidden = false;
+    }
     $("#footer").textContent =
       `Updated ${updated} from the GitHub search API, refreshed daily. Agents are tagged from repo names, descriptions and topics. Star history since ${data.first_snapshot}.`;
     readUrl();

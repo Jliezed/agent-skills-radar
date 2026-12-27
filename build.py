@@ -14,6 +14,7 @@ Run daily by .github/workflows/update.yml, or locally:
 import argparse
 import csv
 import json
+import os
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -23,7 +24,7 @@ from dotenv import load_dotenv
 load_dotenv()  # reads .env if present; never overrides variables already set
 
 from classify import AGENTS, CATEGORY_NAMES, classify
-from github_search import DEFAULT_QUERIES, collect
+from github_search import DEFAULT_QUERIES, GitHubClient, collect, get_token
 from skill_check import KINDS, check_repos
 
 ROOT = Path(__file__).parent
@@ -234,6 +235,19 @@ def update_readme(repos, baselines, today, min_stars, top=10):
     README.write_text(f"{head}{README_START}\n{chr(10).join(lines)}\n{README_END}{tail}", encoding="utf-8")
 
 
+def own_repo_stars():
+    """This project's own repo and star count, for the dashboard's star button (only in GitHub Actions)."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        return None
+    try:
+        r = GitHubClient(get_token()).request(f"https://api.github.com/repos/{repo}")
+        return {"repo": repo, "stars": r.json()["stargazers_count"]} if r.status_code == 200 else None
+    except Exception as e:  # never fail the daily build over a button
+        print(f"Couldn't read this repo's own stars: {e}")
+        return None
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--min-stars", type=int, default=50)
@@ -269,6 +283,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        "self": own_repo_stars(),
         "min_stars": args.min_stars,
         "first_snapshot": min(history).isoformat() if history else today.isoformat(),
         "baselines": baselines,
