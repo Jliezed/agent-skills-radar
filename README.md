@@ -9,7 +9,8 @@
 [![Daily update](https://img.shields.io/github/actions/workflow/status/Jliezed/agent-skills-radar/update.yml?label=daily%20update&logo=githubactions&logoColor=white&style=flat-square)](.github/workflows/update.yml)
 [![Data: CSV](https://img.shields.io/badge/data-CSV-4b5bd6?style=flat-square)](data/)
 [![No tracking](https://img.shields.io/badge/tracking-none-17803a?style=flat-square)](#-good-to-know)
-[![License: MIT](https://img.shields.io/badge/license-MIT-f5cf6b?style=flat-square)](LICENSE)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-f5cf6b?style=flat-square)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC_BY_4.0-f5cf6b?style=flat-square)](LICENSE-DATA)
 
 <br>
 
@@ -74,7 +75,7 @@ Skills are spreading fast: thousands of repos for Claude Code, Codex, Gemini, Cu
 
 ## 📊 Use the data
 
-Everything behind the dashboard is in this repo as CSV, refreshed daily. Use it for your own analysis, charts or research.
+Everything behind the dashboard is in this repo as CSV, refreshed daily. Use it for your own analysis, charts or research: it's under [CC BY 4.0](LICENSE-DATA), so just credit this project.
 
 | File | What it holds |
 |------|---------------|
@@ -154,7 +155,11 @@ Without a GitHub token, the search runs slower but works. If you're logged in wi
 
 ## 📜 License
 
-The code is under the [MIT License](LICENSE). The data files list public information from the GitHub API; each repository's name and description belong to its authors.
+The code is under the [MIT License](LICENSE). The data (the CSV files in `data/` and `docs/data/repos.json`) is under [CC BY 4.0](LICENSE-DATA): reuse it freely, including commercially, as long as you credit this project, for example:
+
+> Data from [Agent Skills on GitHub](https://github.com/Jliezed/agent-skills-radar), licensed under CC BY 4.0.
+
+This covers the project's own work (the selection, kinds, categories, agent tags and star history). Each repository's name, description and topics belong to its authors.
 
 <div align="center">
 

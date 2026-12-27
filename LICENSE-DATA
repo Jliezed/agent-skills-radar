@@ -1,0 +1,29 @@
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Agent Skills on GitHub contributors
+
+The data files of this project are licensed under the Creative Commons
+Attribution 4.0 International License. Full legal text:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Files covered:
+  data/repos.csv            data/excluded.csv
+  data/star_history/*.csv   data/skill_check.json
+  data/overrides.csv        docs/data/repos.json
+
+What the license covers: this project's own work on the data, meaning the
+selection and arrangement of repositories, their kinds (skill, about, product,
+excluded), categories, agent tags, skill file counts, and the daily star
+history and star gains.
+
+What it does not cover: each repository's name, description and topics belong
+to the repository's authors, and facts published by GitHub (such as star and
+fork counts) are not owned by anyone here. Reuse those on their own terms.
+
+You may share and adapt the data for any purpose, including commercially, as
+long as you give credit, link to the license and say if you changed it, e.g.:
+
+  Data from Agent Skills on GitHub (https://github.com/Jliezed/agent-skills-radar),
+  licensed under CC BY 4.0.
+
+The code (everything else) is under the MIT License, see LICENSE.
