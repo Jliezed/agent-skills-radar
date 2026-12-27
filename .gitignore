@@ -7,3 +7,17 @@
 __pycache__/
 *.pyc
 .DS_Store
+# Claude Code: private notes and personal settings stay on this machine
+CLAUDE.local.md
+.claude/settings.local.json
+# keys and credentials, wherever they land
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+# local exports
+*.xlsx
