@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Agent Skills on GitHub</title>
+<meta name="description" content="Every GitHub repository about Claude skills and other AI agent skills with 50+ stars: what they do, which agents they target, and which are growing fastest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Agent Skills<br>on GitHub</h1>
+    </div>
+    <p class="lede" id="lede">Loading repositories…</p>
+    <figure class="sky">
+      <canvas id="sky" role="img" aria-label="Every repository as a dot: creation date across, star count up"></canvas>
+      <figcaption>Each dot is a repository: further right is newer, higher has more stars (log scale). Hover or tap a dot to see it, click or tap it again to open it.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filters">
+  <div class="wrap filters-row">
+    <input type="search" id="f-q" placeholder="Search repos, descriptions, topics" aria-label="Search">
+    <button type="button" class="filters-toggle" id="f-toggle" aria-expanded="false" aria-controls="filters-more">Filters<span class="count" id="f-count" hidden></span></button>
+    <div class="filters-more" id="filters-more">
+    <select id="f-agent" aria-label="Agent"></select>
+    <select id="f-cat" aria-label="Category"></select>
+    <select id="f-lang" aria-label="Language"></select>
+    <select id="f-stars" aria-label="Minimum stars"></select>
+    <select id="f-pushed" aria-label="Last updated">
+      <option value="">Updated any time</option>
+      <option value="30">Updated in the last 30 days</option>
+      <option value="90">Updated in the last 90 days</option>
+      <option value="365">Updated in the last year</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="f-hide"> Hide forks and archived</label>
+    <label class="toggle" title="Products like a game engine or a CLI that also ship a skill, but aren't mainly about skills"><input type="checkbox" id="f-products"> Include products that ship a skill</label>
+    <button type="button" class="reset" id="f-reset" hidden>Clear filters</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="layout">
+    <section class="trending" aria-labelledby="h-trend">
+      <div class="sec-head">
+        <h2 id="h-trend">Trending</h2>
+        <div class="seg" role="group" aria-label="Period">
+          <button type="button" data-win="g7" class="on">7 days</button>
+          <button type="button" data-win="g30">30 days</button>
+        </div>
+        <div class="seg" role="group" aria-label="Measure">
+          <button type="button" data-metric="abs" class="on">Stars gained</button>
+          <button type="button" data-metric="pct">Growth %</button>
+        </div>
+      </div>
+      <p class="note" id="trend-note"></p>
+      <ol class="ranked" id="trending"></ol>
+    </section>
+
+    <aside class="side">
+      <section aria-labelledby="h-agents">
+        <h2 id="h-agents">Agents</h2>
+        <p class="note">One repo can target several. Click to filter.</p>
+        <div id="chart-agents" class="hbars"></div>
+      </section>
+      <section aria-labelledby="h-cats">
+        <h2 id="h-cats">Categories</h2>
+        <p class="note" id="cat-note">Click to filter.</p>
+        <div id="chart-cats" class="hbars"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="block" aria-labelledby="h-months">
+    <h2 id="h-months">New repositories each month</h2>
+    <p class="note">When they were created, counting only repos above the star minimum today.</p>
+    <div id="chart-months"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-rising">
+    <h2 id="h-rising">New this month</h2>
+    <p class="note">Created in the last 30 days, most stars first.</p>
+    <ol class="rising" id="rising"></ol>
+  </section>
+
+  <section class="block" aria-labelledby="h-all">
+    <div class="sec-head">
+      <h2 id="h-all">All repositories</h2>
+      <span class="note" id="table-count"></span>
+      <select id="t-sort" class="t-sort" aria-label="Sort by">
+        <option value="stars">Most stars</option>
+        <option value="g7">Most stars gained, 7 days</option>
+        <option value="g30">Most stars gained, 30 days</option>
+        <option value="pushed">Recently updated</option>
+        <option value="name">Name, A to Z</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead><tr>
+          <th data-sort="name" scope="col">Repository</th>
+          <th scope="col">Agents</th>
+          <th data-sort="cat" scope="col" class="c-cat">Category</th>
+          <th data-sort="stars" class="num" scope="col">Stars</th>
+          <th data-sort="g7" class="num" scope="col">7 days</th>
+          <th data-sort="g30" class="num" scope="col">30 days</th>
+          <th data-sort="lang" scope="col">Language</th>
+          <th data-sort="pushed" scope="col">Updated</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <footer class="foot" id="footer"></footer>
+</main>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

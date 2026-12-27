@@ -1,0 +1,5 @@
+# Exact versions, so the daily job never installs a release nobody has checked.
+# Dependabot (.github/dependabot.yml) proposes updates as pull requests.
+requests==2.34.2
+anthropic==2.25.0
+python-dotenv==1.2.5

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Agent Skills radar logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2550"/>
+      <stop offset="1" stop-color="#111936"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b5bd6" stop-opacity="0"/>
+      <stop offset="1" stop-color="#93a0ff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bg)"/>
+  <g fill="none" stroke="#3a4680" stroke-width="1.5">
+    <circle cx="60" cy="60" r="40"/>
+    <circle cx="60" cy="60" r="26"/>
+    <circle cx="60" cy="60" r="12"/>
+    <path d="M60 20v80M20 60h80"/>
+  </g>
+  <path d="M60 60 L60 20 A40 40 0 0 1 94.6 40 Z" fill="url(#sweep)"/>
+  <g fill="#93a0ff">
+    <circle cx="38" cy="74" r="2.5"/>
+    <circle cx="80" cy="78" r="2"/>
+    <circle cx="46" cy="40" r="2"/>
+  </g>
+  <path fill="#f5cf6b" d="M80 27.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>
+  <circle cx="60" cy="60" r="3" fill="#f5cf6b"/>
+</svg>

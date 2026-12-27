@@ -1,0 +1,9 @@
+.venv/
+# local settings with real keys (copy .env.example)
+.env
+.env.*
+!.env.example
+.idea/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,60 @@
+name: Update dashboard data
+
+# Owner notes:
+# - No secret is needed: the job uses GitHub's built-in token.
+# - To have Claude sort the categories, add an ANTHROPIC_API_KEY repository secret
+#   (Settings > Secrets and variables > Actions). Use a key made only for this project,
+#   with a monthly spend limit set in the Claude Console. The model is claude-haiku-5-5
+#   unless you add a CLAUDE_MODEL variable to the env below.
+# - To track different topics, edit DEFAULT_QUERIES in github_search.py.
+#   To change the star minimum, add --min-stars N to the build.py command below.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
+  workflow_dispatch:        # "Run workflow" button (only people with write access)
+
+permissions: {}  # nothing by default; the job below asks for what it needs
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # to commit the new data
+    steps:
+      # Actions pinned to a commit, so a moved tag can't change what runs here.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Test
+        run: python -m unittest discover -s tests
+
+      - name: Search, classify, snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional. Without it, categories come from keyword rules.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python build.py --max-claude 500
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data README.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update data $(date -u +%Y-%m-%d)"
+            git push
+          fi
