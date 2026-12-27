@@ -162,7 +162,7 @@ def slim(r):
 
 
 README_START, README_END = "<!-- live:start -->", "<!-- live:end -->"
-_MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\`*_{}[]()<>#+-!|~"})
+_MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\`*_{}[]()<>#+-!|~&"})  # \& stops &commat; and other entities
 # GitHub turns bare URLs, www. addresses, emails and @mentions into links even when escaped.
 _AUTOLINK = re.compile(r"(?:https?|ftp)://\S*|www\.\S*|[\w.+-]*@[\w.@-]*", re.I)  # @… also catches @mentions
 

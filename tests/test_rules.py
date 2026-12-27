@@ -93,6 +93,11 @@ class SafeText(unittest.TestCase):
             self.assertIsNone(re.search(r"://|www\.|@\w", out), out)
         self.assertEqual(build.md_text("RE anything. Discord: https://discord.gg/reatools"), "RE anything. Discord")
 
+    def test_markdown_cell_has_no_live_html_entities(self):
+        for text in ("me&commat;example.com", "&commat;user", "https&colon;//x.com", "www&period;x.com"):
+            out = build.md_text(text)
+            self.assertIsNone(re.search(r"(?<!\\)&", out), out)  # every & escaped, so no entity is decoded
+
     def test_markdown_cell_is_truncated(self):
         self.assertEqual(build.md_text("abcdefghij", 5), "abcd…")
 
