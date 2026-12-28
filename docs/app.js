@@ -10,7 +10,7 @@ let DATA = null;
 let TODAY = null;
 const state = {
   q: "", agent: "", cat: "", lang: "", stars: 0, pushed: 0, created: 0, hide: false, products: false,
-  win: "g7", metric: "abs", sort: "stars", asc: false, page: 0,
+  win: "g7", metric: "abs", newWin: 30, newSort: "stars", newShown: 0, sort: "stars", asc: false, page: 0,
 };
 
 // ------------------------------------------------------------ helpers
@@ -85,8 +85,8 @@ function matches(r, except) {
   if (state.stars && r.stars < state.stars) return false;
   if (state.pushed && (!r.pushed || daysAgo(r.pushed) > state.pushed)) return false;
   // created > 0: at most that many days old; created < 0: older than that
-  if (state.created > 0 && daysAgo(r.created) > state.created) return false;
-  if (state.created < 0 && daysAgo(r.created) <= -state.created) return false;
+  if (except !== "created" && state.created > 0 && daysAgo(r.created) > state.created) return false;
+  if (except !== "created" && state.created < 0 && daysAgo(r.created) <= -state.created) return false;
   if (state.hide && (r.fork || r.archived)) return false;
   if (!state.products && r.kind === "product") return false;
   return true;
@@ -435,15 +435,46 @@ function renderTrending(rows) {
   }).join("");
 }
 
+const NEW_PAGE = 30;
+const NEW_SORTS = {
+  stars: { note: "most stars first", by: (a, b) => b.stars - a.stars },
+  pace: { note: "most stars per day since creation first", by: (a, b) => b._pace - a._pace },
+  newest: { note: "newest first", by: (a, b) => b.created.localeCompare(a.created) || b.stars - a.stars },
+};
+function ageLabel(d) {
+  return d <= 0 ? "Today" : d === 1 ? "Yesterday" : `${d} days ago`;
+}
+// The New page ignores the Created filter (hidden there): its own week/month switch does that job.
 function renderRising(rows) {
-  const items = rows.filter((r) => daysAgo(r.created) <= 30).sort((a, b) => b.stars - a.stars).slice(0, 60);
+  const win = state.newWin;
+  const sort = NEW_SORTS[state.newSort];
+  const items = rows.filter((r) => daysAgo(r.created) <= win)
+    .map((r) => Object.assign(r, { _pace: r.stars / Math.max(1, daysAgo(r.created)) }))
+    .sort(sort.by);
+  const shown = state.newShown || NEW_PAGE;
   const list = $("#rising");
-  if (!items.length) { list.innerHTML = `<li class="empty">No repositories created in the last 30 days match these filters.</li>`; return; }
-  list.innerHTML = items.map((r) => {
-    const age = Math.max(1, daysAgo(r.created));
-    return `<li>
-      <div>${repoNameHtml(r.name)}<div class="desc">${esc(r.desc)}</div>${chipsHtml(r)}</div>
-      <div class="metric"><div class="big">${compact(r.stars)}</div><small>${plural(age, "day")} old</small></div>
+  $("#rising-note").textContent = items.length
+    ? `${fmt(items.length)} ${items.length === 1 ? "repository" : "repositories"} created in the last ${win} days, ${sort.note}.`
+    : "";
+  const more = $("#rising-more");
+  more.hidden = items.length <= shown;
+  more.textContent = `Show ${Math.min(NEW_PAGE, items.length - shown)} more`;
+  if (!items.length) {
+    list.innerHTML = `<li class="empty">No repositories created in the last ${win} days match these filters.</li>`;
+    return;
+  }
+  list.innerHTML = items.slice(0, shown).map((r) => {
+    const age = daysAgo(r.created);
+    const pace = Math.round(r._pace);
+    return `<li class="${age <= 3 ? "fresh" : ""}">
+      <div class="nc-head">${repoNameHtml(r.name)}<span class="age">${ageLabel(age)}</span></div>
+      <div class="desc" title="${esc(r.desc)}">${esc(r.desc)}</div>
+      ${chipsHtml(r)}
+      <div class="nc-foot">
+        <span class="nc-stars${state.newSort === "stars" ? " hl" : ""}">${fmt(r.stars)} <small>stars</small></span>
+        <span class="nc-pace${state.newSort === "pace" ? " hl" : ""}">${pace < 1 ? "under 1" : "≈ " + fmt(pace)} <small>a day</small></span>
+        ${r.lang ? `<span class="nc-lang">${esc(r.lang)}</span>` : ""}
+      </div>
     </li>`;
   }).join("");
 }
@@ -453,6 +484,33 @@ function gainCell(v) {
   if (v === 0) return `<span class="muted">0</span>`;
   if (v < 0) return `<span class="muted">−${fmt(-v)}</span>`;  // a repo can lose stars
   return `<span class="up">+${fmt(v)}</span>`;
+}
+
+// Rows the reader has opened stay open across sorting, paging and filtering.
+const openRows = new Set();
+function detailHtml(r) {
+  const facts = [
+    ["Forks", fmt(r.forks)],
+    ["License", esc(r.license) || "None given"],
+    ["Kind", KIND_LABEL[r.kind] || "Skill"],
+    // These repeat table columns that narrow screens hide (see .facts .opt in style.css).
+    ["30 days", gainCell(r.g30), "g30"],
+    ["Language", esc(r.lang) || "–", "lang"],
+    ["Updated", esc(r.pushed), "pushed"],
+  ];
+  return `<div class="detail-body">
+    <p class="full-desc">${esc(r.desc) || '<span class="muted">No description.</span>'}</p>
+    <dl class="facts">${facts.map(([k, v, col]) => `<div${col ? ` class="opt f-${col}"` : ""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <a class="gh-link" href="${repoUrl(r.name)}" target="_blank" rel="noopener">Open on GitHub ↗</a>
+  </div>`;
+}
+function toggleRow(tr) {
+  const name = tr.dataset.name;
+  const open = !openRows.has(name);
+  if (open) openRows.add(name); else openRows.delete(name);
+  tr.classList.toggle("open", open);
+  tr.querySelector(".expand").setAttribute("aria-expanded", open);
+  tr.nextElementSibling.hidden = !open;
 }
 
 function renderTable(rows) {
@@ -467,17 +525,22 @@ function renderTable(rows) {
   const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages - 1);
   const slice = sorted.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
-  $("#table tbody").innerHTML = slice.map((r) => `<tr>
-    <td class="repo">${repoNameHtml(r.name)}${r.fork ? '<span class="flag">fork</span>' : ""}${r.archived ? '<span class="flag">archived</span>' : ""}<div class="desc">${esc(r.desc)}</div></td>
+  $("#table tbody").innerHTML = slice.map((r, i) => {
+    const open = openRows.has(r.name);
+    return `<tr class="main${open ? " open" : ""}" data-name="${esc(r.name)}">
+    <td class="repo"><div class="repo-cell"><button type="button" class="expand" aria-expanded="${open}" aria-controls="d-${i}"
+      aria-label="Details for ${esc(r.name)}"></button><div class="repo-body">${repoNameHtml(r.name)}${r.fork ? '<span class="flag">fork</span>' : ""}${r.archived ? '<span class="flag">archived</span>' : ""}<div class="desc" title="${esc(r.desc)}">${esc(r.desc)}</div></div></div></td>
     <td class="c-agents"><div class="chips tone">${r.agents.map(agentChip).join("")}${catChip(r.cat)}</div></td>
     <td class="c-cat"><div class="chips tone">${catChip(r.cat)}</div></td>
     <td class="num" data-label="Stars">${fmt(r.stars)}</td>
     <td class="num" data-label="7 days">${gainCell(r.g7)}</td>
-    <td class="num" data-label="30 days">${gainCell(r.g30)}</td>
-    <td data-label="Language">${esc(r.lang) || '<span class="muted">–</span>'}</td>
+    <td class="num c-g30" data-label="30 days">${gainCell(r.g30)}</td>
+    <td class="c-lang" data-label="Language">${esc(r.lang) || '<span class="muted">–</span>'}</td>
     <td class="num" data-label="Created">${esc(r.created)}</td>
-    <td class="num" data-label="Updated">${esc(r.pushed)}</td>
-  </tr>`).join("") || `<tr><td colspan="9" class="empty">No repositories match these filters. Clear a filter to see more.</td></tr>`;
+    <td class="num c-pushed" data-label="Updated">${esc(r.pushed)}</td>
+  </tr>
+  <tr class="detail" id="d-${i}"${open ? "" : " hidden"}><td colspan="9">${detailHtml(r)}</td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="empty">No repositories match these filters. Clear a filter to see more.</td></tr>`;
   $("#table-count").textContent = `${fmt(rows.length)} ${rows.length === 1 ? "repository" : "repositories"}`;
   document.querySelectorAll("#table th[data-sort]").forEach((th) => {
     th.classList.toggle("sorted", th.dataset.sort === k);
@@ -540,6 +603,7 @@ function showRoute(scroll = true) {
   document.querySelectorAll("[data-route]").forEach((a) => {
     if (a.dataset.route === route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  document.body.dataset.route = route;
   document.title = ROUTES[route] ? `${ROUTES[route]} · Agent Skills Radar` : "Agent Skills Radar";
   if (route === "overview" && skyGeometry()) updateSkyMatches();
   if (route === "stats") renderMonths(filtered());
@@ -555,6 +619,13 @@ function fillSelect(el, allLabel, values, labeler = (v) => v) {
 }
 
 function setupControls() {
+  // Click a row (or its arrow button) to show the full description and more.
+  $("#table tbody").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr.main");
+    if (!tr || (e.target.closest("a") && !e.target.closest(".expand"))) return;
+    if (!e.target.closest(".expand") && String(getSelection())) return; // let people select text
+    toggleRow(tr);
+  });
   fillSelect($("#f-agent"), "All agents", DATA.agents);
   fillSelect($("#f-cat"), "All categories", DATA.categories);
   const langCount = {};
@@ -618,6 +689,18 @@ function setupControls() {
     document.querySelectorAll("[data-win]").forEach((x) => x.classList.toggle("on", x === b));
     renderTrending(filtered());
   }));
+  for (const [attr, key] of [["nwin", "newWin"], ["nsort", "newSort"]]) {
+    document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+      state[key] = key === "newWin" ? Number(b.dataset[attr]) : b.dataset[attr];
+      state.newShown = 0;
+      document.querySelectorAll(`[data-${attr}]`).forEach((x) => x.classList.toggle("on", x === b));
+      renderRising(filtered("created"));
+    }));
+  }
+  $("#rising-more").addEventListener("click", () => {
+    state.newShown = (state.newShown || NEW_PAGE) + NEW_PAGE;
+    renderRising(filtered("created"));
+  });
   document.querySelectorAll("[data-metric]").forEach((b) => b.addEventListener("click", () => {
     state.metric = b.dataset.metric;
     document.querySelectorAll("[data-metric]").forEach((x) => x.classList.toggle("on", x === b));
@@ -667,7 +750,7 @@ function update() {
   renderCats();
   if (route === "stats") renderMonths(rows);
   renderTrending(rows);
-  renderRising(rows);
+  renderRising(filtered("created"));
   renderTable(rows);
 }
 

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -112,9 +112,21 @@
   </section>
 
   <section class="view" data-view="new" aria-labelledby="h-rising">
-    <h1 id="h-rising">New this month</h1>
-    <p class="note" id="rising-note">Created in the last 30 days, most stars first.</p>
+    <div class="sec-head">
+      <h1 id="h-rising">New</h1>
+      <div class="seg" role="group" aria-label="Created in">
+        <button type="button" data-nwin="7">This week</button>
+        <button type="button" data-nwin="30" class="on">This month</button>
+      </div>
+      <div class="seg" role="group" aria-label="Order">
+        <button type="button" data-nsort="stars" class="on">Most stars</button>
+        <button type="button" data-nsort="pace" title="Stars divided by days since creation">Fastest</button>
+        <button type="button" data-nsort="newest">Newest</button>
+      </div>
+    </div>
+    <p class="note" id="rising-note"></p>
     <ol class="rising" id="rising"></ol>
+    <div class="more-wrap"><button type="button" class="more-btn" id="rising-more" hidden>Show more</button></div>
   </section>
 
   <section class="view" data-view="explore" aria-labelledby="h-all">
@@ -138,10 +150,10 @@
           <th data-sort="cat" scope="col" class="c-cat">Category</th>
           <th data-sort="stars" class="num" scope="col">Stars</th>
           <th data-sort="g7" class="num" scope="col">7 days</th>
-          <th data-sort="g30" class="num" scope="col">30 days</th>
-          <th data-sort="lang" scope="col">Language</th>
+          <th data-sort="g30" class="num c-g30" scope="col">30 days</th>
+          <th data-sort="lang" scope="col" class="c-lang">Language</th>
           <th data-sort="created" scope="col">Created</th>
-          <th data-sort="pushed" scope="col">Updated</th>
+          <th data-sort="pushed" scope="col" class="c-pushed">Updated</th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -199,6 +211,6 @@
 </main>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
