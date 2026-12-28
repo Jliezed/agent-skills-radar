@@ -283,7 +283,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Agent Skills on GitHub, "
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Agent Skills Radar, "
                    "https://github.com/Jliezed/agent-skills-radar. Repo names and descriptions belong to their authors.",
         "self": own_repo_stars(),
         "min_stars": args.min_stars,

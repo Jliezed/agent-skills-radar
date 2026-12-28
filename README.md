@@ -2,7 +2,7 @@
 
 <a href="https://jliezed.github.io/agent-skills-radar/"><img src="docs/assets/logo.svg" width="96" height="96" alt=""></a>
 
-# Agent Skills on GitHub
+# Agent Skills Radar
 
 **Every Claude skill and AI agent skill on GitHub with 50+ stars, in one place:<br>what each one does, which agents it works with, and which ones are taking off.**
 
@@ -157,7 +157,7 @@ Without a GitHub token, the search runs slower but works. If you're logged in wi
 
 The code is under the [MIT License](LICENSE). The data (the CSV files in `data/` and `docs/data/repos.json`) is under [CC BY 4.0](LICENSE-DATA): reuse it freely, including commercially, as long as you credit this project, for example:
 
-> Data from [Agent Skills on GitHub](https://github.com/Jliezed/agent-skills-radar), licensed under CC BY 4.0.
+> Data from [Agent Skills Radar](https://github.com/Jliezed/agent-skills-radar), licensed under CC BY 4.0.
 
 This covers the project's own work (the selection, kinds, categories, agent tags and star history). Each repository's name, description and topics belong to its authors.
 
