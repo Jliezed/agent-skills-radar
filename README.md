@@ -34,28 +34,28 @@ Skills are spreading fast: thousands of repos for Claude Code, Codex, Gemini, Cu
 
 <!-- live:start -->
 <table><tr>
-<td align="center" width="25%">📦<br><b><big>3,525</big></b><br><sub>repos with 50+ stars</sub></td>
+<td align="center" width="25%">📦<br><b><big>3,542</big></b><br><sub>repos with 50+ stars</sub></td>
 <td align="center" width="25%">⭐<br><b><big>6.8M</big></b><br><sub>stars in total</sub></td>
-<td align="center" width="25%">🤖<br><b><big>2,926</big></b><br><sub>target Claude</sub></td>
-<td align="center" width="25%">🌱<br><b><big>219</big></b><br><sub>new in the last 30 days</sub></td>
+<td align="center" width="25%">🤖<br><b><big>2,941</big></b><br><sub>target Claude</sub></td>
+<td align="center" width="25%">🌱<br><b><big>221</big></b><br><sub>new in the last 30 days</sub></td>
 </tr></table>
 
-<sub>🕒 Updated December 27, 2026</sub>
+<sub>🕒 Updated December 28, 2026</sub>
 
-### 🏆 Most starred
+### 🔥 Trending: most stars gained in the last day
 
-| | Repository | What it does | Stars |
-|:-:|---|---|--:|
-| 🥇 | [**morluto/rea**](https://github.com/morluto/rea) | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to na… | ⭐ 512.6K |
-| 🥈 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the c… | ⭐ 220.5K |
-| 🥉 | [**anthropics/skills**](https://github.com/anthropics/skills) | Public repository for Agent Skills | ⭐ 212.8K |
-| 4 | [**garrytan/gstack**](https://github.com/garrytan/gstack) | Ship agent\-written code you can trust: review, QA, a destructive\-command guard and PRs th… | ⭐ 146.1K |
-| 5 | [**Leonxlnx/taste\-skill**](https://github.com/Leonxlnx/taste-skill) | Agent skills that give coding agents taste: art direction, reference images and a browser… | ⭐ 134.2K |
-| 6 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | ⭐ 131.7K |
-| 7 | [**addyosmani/agent\-skills**](https://github.com/addyosmani/agent-skills) | Production\-grade engineering skills for AI coding agents. | ⭐ 127K |
-| 8 | [**paperclipai/paperclip**](https://github.com/paperclipai/paperclip) | The open\-source app everyone uses to manage agents at work | ⭐ 124.8K |
-| 9 | [**thedotmack/claude\-mem**](https://github.com/thedotmack/claude-mem) | Persistent Context Across Sessions for Every Agent – Captures everything your agent does… | ⭐ 124.3K |
-| 10 | [**heygen\-com/hyperframes**](https://github.com/heygen-com/hyperframes) | Open\-source AI video editor: edit your footage, create and remake any video with Claude C… | ⭐ 115K |
+| | Repository | What it does | Gained | Stars |
+|:-:|---|---|--:|--:|
+| 🥇 | [**0x0funky/agent\-sprite\-forge**](https://github.com/0x0funky/agent-sprite-forge) | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole… | 📈 +1,279 | ⭐ 10.2K |
+| 🥈 | [**morluto/rea**](https://github.com/morluto/rea) | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to na… | 📈 +951 | ⭐ 513.6K |
+| 🥉 | [**Leonxlnx/cinetic**](https://github.com/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | 📈 +656 | ⭐ 15K |
+| 4 | [**sergebulaev/linkedin\-skills**](https://github.com/sergebulaev/linkedin-skills) | Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human\-sounding Lin… | 📈 +624 | ⭐ 8,585 |
+| 5 | [**heygen\-com/hyperframes**](https://github.com/heygen-com/hyperframes) | Open\-source AI video editor: edit your footage, create and remake any video with Claude C… | 📈 +436 | ⭐ 115.4K |
+| 6 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the c… | 📈 +380 | ⭐ 220.9K |
+| 7 | [**heydamir/unslop**](https://github.com/heydamir/unslop) | A Claude skill that turns vibecoded, AI\-looking UI into a designed interface | 📈 +363 | ⭐ 34.7K |
+| 8 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | 📈 +344 | ⭐ 132K |
+| 9 | [**doorlessai/stickman\-video\-director**](https://github.com/doorlessai/stickman-video-director) | AI Agent Skill \(Claude Code, Codex \& more\): Turn any script into animated stickman videos… | 📈 +336 | ⭐ 15.1K |
+| 10 | [**blader/humanizer**](https://github.com/blader/humanizer) | Agent skill that removes signs of AI\-generated writing from text | 📈 +288 | ⭐ 85.3K |
 <!-- live:end -->
 
 <div align="center">
