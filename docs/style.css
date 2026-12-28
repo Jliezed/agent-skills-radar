@@ -230,7 +230,7 @@ a.repo-name:hover { color: var(--iris); }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .chip { background: var(--chip); color: var(--slate); border-radius: 999px; padding: 1px 9px; font-size: 12px; white-space: nowrap; }
 .chip.cat { background: none; border: 1px solid var(--line); }
-/* colored labels in the Trending and New lists; text passes 4.5:1 on its tint */
+/* colored agent labels (Trending, New, Explore); text passes 4.5:1 on its tint */
 .chips.tone .chip { --c: var(--slate); color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-weight: 550; }
 .chips.tone .chip[data-a="claude"] { --c: #9e4419; }
 .chips.tone .chip[data-a="codex"] { --c: #076b51; }
