@@ -46,10 +46,18 @@ const AGENT_TONE = {
   "Claude": "claude", "Codex / OpenAI": "codex", "Gemini": "gemini", "Cursor": "cursor",
   "GitHub Copilot": "copilot", "Windsurf": "windsurf", "Cline / Roo": "cline", "OpenCode": "opencode",
 };
+// Each category's label gets its own color too: outlined, where agents are filled.
+const CAT_TONE = {
+  "Coding & dev tools": "coding", "Agent frameworks & tooling": "agents", "Marketing & content": "marketing",
+  "Frontend & design": "frontend", "Research & knowledge": "research", "Collections & lists": "collections",
+  "Productivity & automation": "productivity", "Data & analytics": "data", "Security": "security",
+  "Documents & office": "documents", "DevOps & cloud": "devops",
+};
+const catChip = (c) => `<span class="chip cat" data-c="${CAT_TONE[c] || "other"}">${esc(c)}</span>`;
 const agentChip = (a) => `<span class="chip" data-a="${AGENT_TONE[a] || "other"}">${esc(a)}</span>`;
 const KIND_LABEL = { product: "Product with a skill", about: "About skills" };
 const chipsHtml = (r) =>
-  `<div class="chips tone">${r.agents.map(agentChip).join("")}<span class="chip cat">${esc(r.cat)}</span>` +
+  `<div class="chips tone">${r.agents.map(agentChip).join("")}${catChip(r.cat)}` +
   (KIND_LABEL[r.kind] ? `<span class="chip kind" title="${r.kind === "product"
     ? "A product that also ships a skill, but isn't mainly about skills"
     : "No skill files: a list, spec, guide or tool about skills"}">${KIND_LABEL[r.kind]}</span>` : "") + `</div>`;
@@ -458,8 +466,8 @@ function renderTable(rows) {
   const slice = sorted.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
   $("#table tbody").innerHTML = slice.map((r) => `<tr>
     <td class="repo">${repoNameHtml(r.name)}${r.fork ? '<span class="flag">fork</span>' : ""}${r.archived ? '<span class="flag">archived</span>' : ""}<div class="desc">${esc(r.desc)}</div></td>
-    <td class="c-agents"><div class="chips tone">${r.agents.map(agentChip).join("")}<span class="chip cat">${esc(r.cat)}</span></div></td>
-    <td class="c-cat">${esc(r.cat)}</td>
+    <td class="c-agents"><div class="chips tone">${r.agents.map(agentChip).join("")}${catChip(r.cat)}</div></td>
+    <td class="c-cat"><div class="chips tone">${catChip(r.cat)}</div></td>
     <td class="num" data-label="Stars">${fmt(r.stars)}</td>
     <td class="num" data-label="7 days">${gainCell(r.g7)}</td>
     <td class="num" data-label="30 days">${gainCell(r.g30)}</td>

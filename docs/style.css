@@ -143,7 +143,7 @@ h1 {
 .toggle { display: inline-flex; gap: 7px; align-items: center; color: var(--slate); font-size: 14px; padding: 0 6px; }
 .toggle input { accent-color: var(--iris); width: 16px; height: 16px; }
 .filters-more { display: contents; }
-.filters-toggle, .t-sort, td .chip.cat { display: none; }
+.filters-toggle, .t-sort, td.c-agents .chip.cat { display: none; }
 .filters-toggle {
   font: inherit; font-size: 14px; font-weight: 550; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 999px; height: 38px; padding: 0 16px; cursor: pointer;
@@ -230,7 +230,7 @@ a.repo-name:hover { color: var(--iris); }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .chip { background: var(--chip); color: var(--slate); border-radius: 999px; padding: 1px 9px; font-size: 12px; white-space: nowrap; }
 .chip.cat { background: none; border: 1px solid var(--line); }
-/* colored agent labels (Trending, New, Explore); text passes 4.5:1 on its tint */
+/* colored agent and category labels (Trending, New, Explore); text passes 4.5:1 on its tint */
 .chips.tone .chip { --c: var(--slate); color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); font-weight: 550; }
 .chips.tone .chip[data-a="claude"] { --c: #9e4419; }
 .chips.tone .chip[data-a="codex"] { --c: #076b51; }
@@ -240,7 +240,18 @@ a.repo-name:hover { color: var(--iris); }
 .chips.tone .chip[data-a="windsurf"] { --c: #06695e; }
 .chips.tone .chip[data-a="cline"] { --c: #a3367a; }
 .chips.tone .chip[data-a="opencode"] { --c: #7a4f00; }
-.chips.tone .chip.cat { --c: #3a47bf; background: none; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.chips.tone .chip.cat { --c: var(--slate); background: color-mix(in srgb, var(--c) 7%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.chips.tone .chip.cat[data-c="coding"] { --c: #2459c4; }
+.chips.tone .chip.cat[data-c="agents"] { --c: #6a3dc0; }
+.chips.tone .chip.cat[data-c="marketing"] { --c: #b0306a; }
+.chips.tone .chip.cat[data-c="frontend"] { --c: #a2460c; }
+.chips.tone .chip.cat[data-c="research"] { --c: #0b6680; }
+.chips.tone .chip.cat[data-c="collections"] { --c: #4f5368; }
+.chips.tone .chip.cat[data-c="productivity"] { --c: #4a6f0b; }
+.chips.tone .chip.cat[data-c="data"] { --c: #07695a; }
+.chips.tone .chip.cat[data-c="security"] { --c: #b42318; }
+.chips.tone .chip.cat[data-c="documents"] { --c: #7a4f00; }
+.chips.tone .chip.cat[data-c="devops"] { --c: #3a47bf; }
 @media (prefers-color-scheme: dark) {
   .chips.tone .chip[data-a="claude"] { --c: #f2a07c; }
   .chips.tone .chip[data-a="codex"] { --c: #5fd3ac; }
@@ -250,7 +261,17 @@ a.repo-name:hover { color: var(--iris); }
   .chips.tone .chip[data-a="windsurf"] { --c: #5ed1c3; }
   .chips.tone .chip[data-a="cline"] { --c: #f59ad0; }
   .chips.tone .chip[data-a="opencode"] { --c: #f0c45c; }
-  .chips.tone .chip.cat { --c: #aab4ff; }
+  .chips.tone .chip.cat[data-c="coding"] { --c: #8db4ff; }
+  .chips.tone .chip.cat[data-c="agents"] { --c: #c3a6ff; }
+  .chips.tone .chip.cat[data-c="marketing"] { --c: #f59ac4; }
+  .chips.tone .chip.cat[data-c="frontend"] { --c: #f5a46b; }
+  .chips.tone .chip.cat[data-c="research"] { --c: #6fd0ee; }
+  .chips.tone .chip.cat[data-c="collections"] { --c: #c3c8dc; }
+  .chips.tone .chip.cat[data-c="productivity"] { --c: #a7d86b; }
+  .chips.tone .chip.cat[data-c="data"] { --c: #5fd3ac; }
+  .chips.tone .chip.cat[data-c="security"] { --c: #ff9b8f; }
+  .chips.tone .chip.cat[data-c="documents"] { --c: #f0c45c; }
+  .chips.tone .chip.cat[data-c="devops"] { --c: #aab4ff; }
 }
 .chip.kind { background: none; border: 1px dashed var(--axis); font-style: italic; }
 .chips.tone .chip.kind { background: none; font-weight: 400; }
@@ -379,7 +400,7 @@ td .muted { color: var(--slate); }
   #table td[data-label]::before {
     content: attr(data-label); display: block; color: var(--slate); font-size: 11.5px; font-weight: 400; margin-bottom: 1px;
   }
-  td .chip.cat { display: inline-block; }
+  td.c-agents .chip.cat { display: inline-block; }
   .pager { justify-content: space-between; }
   .pager button { padding: 9px 18px; }
 
