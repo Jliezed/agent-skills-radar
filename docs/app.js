@@ -92,6 +92,8 @@ function matches(r, except) {
   return true;
 }
 const filtered = (except) => DATA.repos.filter((r) => matches(r, except));
+// The search matches a trimmed, lowercased copy; the box keeps what was typed.
+const normQ = (v) => String(v ?? "").trim().toLowerCase();
 const anyFilter = () => !!(state.q || state.agent || state.cat || state.lang || state.stars || state.pushed || state.created || state.hide || state.products);
 
 // ------------------------------------------------------------ URL state
@@ -103,7 +105,7 @@ function readUrl() {
   for (const k of URL_KEYS) {
     if (!p.has(k)) continue;
     const v = p.get(k);
-    state[k] = NUM_KEYS.includes(k) ? Number(v) || 0 : k === "hide" || k === "products" ? v === "1" : v;
+    state[k] = k === "q" ? normQ(v) : NUM_KEYS.includes(k) ? Number(v) || 0 : k === "hide" || k === "products" ? v === "1" : v;
   }
 }
 function writeUrl() {
@@ -449,6 +451,7 @@ function renderRising(rows) {
 function gainCell(v) {
   if (v == null) return `<span class="muted">–</span>`;
   if (v === 0) return `<span class="muted">0</span>`;
+  if (v < 0) return `<span class="muted">−${fmt(-v)}</span>`;  // a repo can lose stars
   return `<span class="up">+${fmt(v)}</span>`;
 }
 
@@ -565,7 +568,7 @@ function setupControls() {
     state.page = 0;
     update();
   });
-  bind("#f-q", "q", (v) => v.trim().toLowerCase());
+  bind("#f-q", "q", normQ);
   bind("#f-agent", "agent");
   bind("#f-cat", "cat");
   bind("#f-lang", "lang");
@@ -603,7 +606,8 @@ function setupControls() {
   $("#lede").addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) clearAll(); });
   $("#hero-search").addEventListener("submit", (e) => {
     e.preventDefault();
-    state.q = $("#hero-q").value.trim().toLowerCase();
+    state.q = normQ($("#hero-q").value);
+    $("#f-q").value = $("#hero-q").value.trim();
     state.page = 0;
     location.hash = "#/explore";
     update();
@@ -634,7 +638,9 @@ function setupControls() {
 }
 
 function syncControls() {
-  $("#f-q").value = state.q;
+  // Rewrite the box only when the search changed elsewhere (a link, Clear filters), so
+  // typing a space or a capital letter is never undone mid-word.
+  if (normQ($("#f-q").value) !== state.q) $("#f-q").value = state.q;
   $("#f-agent").value = state.agent;
   $("#f-cat").value = state.cat;
   $("#f-lang").value = state.lang;
