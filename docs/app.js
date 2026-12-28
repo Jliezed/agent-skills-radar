@@ -293,11 +293,11 @@ function revealSky() {
 
 // ------------------------------------------------------------ bars
 
-function renderHBars(el, items, selected, onPick) {
+function renderHBars(el, items, selected, onPick, tone) {
   const max = Math.max(1, ...items.map((i) => i.n));
   el.innerHTML = items.map((i) => {
     const cls = selected ? (i.key === selected ? "sel" : "dim") : "";
-    return `<button type="button" class="hbar ${cls}" data-key="${esc(i.key)}" aria-pressed="${i.key === selected}">
+    return `<button type="button" class="hbar ${cls}" data-key="${esc(i.key)}" ${tone(i.key)} aria-pressed="${i.key === selected}">
       <span class="name">${esc(i.key)}</span><span class="val">${fmt(i.n)}</span>
       <span class="track"><span class="bar" style="width:${(100 * i.n) / max}%"></span></span>
     </button>`;
@@ -322,14 +322,14 @@ function renderAgents() {
   const items = barItems(DATA.agents, filtered("agent"), (r, a) => r.agents.includes(a));
   renderHBars($("#chart-agents"), items, state.agent, (k) => {
     state.agent = state.agent === k ? "" : k; state.page = 0; syncControls(); update();
-  });
+  }, (k) => `data-a="${AGENT_TONE[k] || "other"}"`);
 }
 
 function renderCats() {
   const items = barItems(DATA.categories, filtered("cat"), (r, c) => r.cat === c);
   renderHBars($("#chart-cats"), items, state.cat, (k) => {
     state.cat = state.cat === k ? "" : k; state.page = 0; syncControls(); update();
-  });
+  }, (k) => `data-c="${CAT_TONE[k] || "other"}"`);
 }
 
 // ------------------------------------------------------------ months chart
