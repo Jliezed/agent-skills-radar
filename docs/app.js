@@ -2,14 +2,14 @@
 
 const $ = (s) => document.querySelector(s);
 const DAY = 86400000;
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 25;
 const STAR_STEPS = [50, 100, 250, 500, 1000, 5000, 10000];
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let DATA = null;
 let TODAY = null;
 const state = {
-  q: "", agent: "", cat: "", lang: "", stars: 0, pushed: 0, hide: false, products: false,
+  q: "", agent: "", cat: "", lang: "", stars: 0, pushed: 0, created: 0, hide: false, products: false,
   win: "g7", metric: "abs", sort: "stars", asc: false, page: 0,
 };
 
@@ -41,9 +41,14 @@ function repoNameHtml(name, link = true) {
   return link ? `<a class="repo-name" href="${repoUrl(name)}" target="_blank" rel="noopener">${inner}</a>`
               : `<span class="repo-name">${inner}</span>`;
 }
+// Each agent's label gets its own color (see .chips.tone in style.css).
+const AGENT_TONE = {
+  "Claude": "claude", "Codex / OpenAI": "codex", "Gemini": "gemini", "Cursor": "cursor",
+  "GitHub Copilot": "copilot", "Windsurf": "windsurf", "Cline / Roo": "cline", "OpenCode": "opencode",
+};
 const KIND_LABEL = { product: "Product with a skill", about: "About skills" };
 const chipsHtml = (r) =>
-  `<div class="chips">${r.agents.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}<span class="chip cat">${esc(r.cat)}</span>` +
+  `<div class="chips tone">${r.agents.map((a) => `<span class="chip" data-a="${AGENT_TONE[a] || "other"}">${esc(a)}</span>`).join("")}<span class="chip cat">${esc(r.cat)}</span>` +
   (KIND_LABEL[r.kind] ? `<span class="chip kind" title="${r.kind === "product"
     ? "A product that also ships a skill, but isn't mainly about skills"
     : "No skill files: a list, spec, guide or tool about skills"}">${KIND_LABEL[r.kind]}</span>` : "") + `</div>`;
@@ -70,22 +75,26 @@ function matches(r, except) {
   if (state.lang && (r.lang || "(none)") !== state.lang) return false;
   if (state.stars && r.stars < state.stars) return false;
   if (state.pushed && (!r.pushed || daysAgo(r.pushed) > state.pushed)) return false;
+  // created > 0: at most that many days old; created < 0: older than that
+  if (state.created > 0 && daysAgo(r.created) > state.created) return false;
+  if (state.created < 0 && daysAgo(r.created) <= -state.created) return false;
   if (state.hide && (r.fork || r.archived)) return false;
   if (!state.products && r.kind === "product") return false;
   return true;
 }
 const filtered = (except) => DATA.repos.filter((r) => matches(r, except));
-const anyFilter = () => !!(state.q || state.agent || state.cat || state.lang || state.stars || state.pushed || state.hide || state.products);
+const anyFilter = () => !!(state.q || state.agent || state.cat || state.lang || state.stars || state.pushed || state.created || state.hide || state.products);
 
 // ------------------------------------------------------------ URL state
 
-const URL_KEYS = ["q", "agent", "cat", "lang", "stars", "pushed", "hide", "products"];
+const URL_KEYS = ["q", "agent", "cat", "lang", "stars", "pushed", "created", "hide", "products"];
+const NUM_KEYS = ["stars", "pushed", "created"];
 function readUrl() {
   const p = new URLSearchParams(location.search);
   for (const k of URL_KEYS) {
     if (!p.has(k)) continue;
     const v = p.get(k);
-    state[k] = k === "stars" || k === "pushed" ? Number(v) || 0 : k === "hide" || k === "products" ? v === "1" : v;
+    state[k] = NUM_KEYS.includes(k) ? Number(v) || 0 : k === "hide" || k === "products" ? v === "1" : v;
   }
 }
 function writeUrl() {
@@ -95,7 +104,7 @@ function writeUrl() {
     if (v) p.set(k, v === true ? "1" : v);
   }
   const qs = p.toString();
-  history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+  history.replaceState(null, "", (qs ? "?" + qs : location.pathname) + location.hash);
 }
 
 // ------------------------------------------------------------ lede
@@ -106,9 +115,10 @@ function renderLede(rows) {
   const b = DATA.baselines["7d"];
   const gained = rows.reduce((s, r) => s + (r.g7 || 0), 0);
   const scope = anyFilter() ? "match your filters" : `have at least ${DATA.min_stars} stars`;
-  let html = `<strong>${fmt(rows.length)}</strong> repositories about Claude skills and other agent skills ${scope}, ` +
+  let html = `<strong>${fmt(rows.length)}</strong> GitHub repositories about Claude skills and other agent skills ${scope}, ` +
     `with <strong>${compact(stars)}</strong> stars between them. <strong>${fmt(new30)}</strong> were created in the last 30 days`;
   html += b ? `, and together they gained <strong>${compact(gained)}</strong> stars in the last ${plural(b.days, "day")}.` : ".";
+  if (anyFilter()) html += ` <button type="button" class="link" data-clear>Clear filters</button>`;
   $("#lede").innerHTML = html;
 }
 
@@ -119,6 +129,7 @@ const sky = { canvas: $("#sky"), pts: [], hover: null, reveal: 1, w: 0, h: 0 };
 function skyGeometry() {
   const c = sky.canvas;
   const w = c.clientWidth, h = c.clientHeight;
+  if (!w) return false;  // on another page: measured again when the overview opens
   const dpr = devicePixelRatio || 1;
   if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
     c.width = Math.round(w * dpr);
@@ -149,10 +160,11 @@ function skyGeometry() {
       t: Math.max(0, (t - x0) / (x1 - x0)),
     };
   });
+  return true;
 }
 
 function drawSky() {
-  if (!DATA) return;
+  if (!DATA || !sky.w) return;
   const { canvas, w, h, dpr, plot } = sky;
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -252,7 +264,7 @@ function setupSky() {
   let t;
   addEventListener("resize", () => {
     clearTimeout(t);
-    t = setTimeout(() => { skyGeometry(); updateSkyMatches(); renderMonths(filtered()); }, 120);
+    t = setTimeout(() => { skyGeometry(); updateSkyMatches(); if (route === "stats") renderMonths(filtered()); }, 120);
   });
 }
 
@@ -381,8 +393,9 @@ function renderTrending(rows) {
   const note = $("#trend-note");
   const list = $("#trending");
   if (!base) {
-    note.textContent = `Star history starts ${DATA.first_snapshot}. Trending fills in after the next daily update.`;
-    list.innerHTML = "";
+    note.textContent = "";
+    list.innerHTML = `<li class="empty-state"><strong>Star history started ${esc(DATA.first_snapshot)}</strong>` +
+      `<span>The ranking appears after the next daily update, and covers the full ${key === "g7" ? "7" : "30"} days once that much history is in.</span></li>`;
     return;
   }
   const want = key === "g7" ? 7 : 30;
@@ -412,7 +425,7 @@ function renderTrending(rows) {
 }
 
 function renderRising(rows) {
-  const items = rows.filter((r) => daysAgo(r.created) <= 30).sort((a, b) => b.stars - a.stars).slice(0, 12);
+  const items = rows.filter((r) => daysAgo(r.created) <= 30).sort((a, b) => b.stars - a.stars).slice(0, 60);
   const list = $("#rising");
   if (!items.length) { list.innerHTML = `<li class="empty">No repositories created in the last 30 days match these filters.</li>`; return; }
   list.innerHTML = items.map((r) => {
@@ -450,8 +463,9 @@ function renderTable(rows) {
     <td class="num" data-label="7 days">${gainCell(r.g7)}</td>
     <td class="num" data-label="30 days">${gainCell(r.g30)}</td>
     <td data-label="Language">${esc(r.lang) || '<span class="muted">–</span>'}</td>
+    <td class="num" data-label="Created">${esc(r.created)}</td>
     <td class="num" data-label="Updated">${esc(r.pushed)}</td>
-  </tr>`).join("") || `<tr><td colspan="8" class="empty">No repositories match these filters. Clear a filter to see more.</td></tr>`;
+  </tr>`).join("") || `<tr><td colspan="9" class="empty">No repositories match these filters. Clear a filter to see more.</td></tr>`;
   $("#table-count").textContent = `${fmt(rows.length)} ${rows.length === 1 ? "repository" : "repositories"}`;
   document.querySelectorAll("#table th[data-sort]").forEach((th) => {
     th.classList.toggle("sorted", th.dataset.sort === k);
@@ -463,8 +477,62 @@ function renderTable(rows) {
        <span>Page ${state.page + 1} of ${pages}</span>
        <button type="button" id="next" ${state.page >= pages - 1 ? "disabled" : ""}>Next</button>`
     : "";
-  $("#prev")?.addEventListener("click", () => { state.page--; renderTable(rows); });
-  $("#next")?.addEventListener("click", () => { state.page++; renderTable(rows); });
+  const turn = (d) => { state.page += d; renderTable(rows); $("#h-all").scrollIntoView({ block: "start" }); };
+  $("#prev")?.addEventListener("click", () => turn(-1));
+  $("#next")?.addEventListener("click", () => turn(1));
+}
+
+// ------------------------------------------------------------ overview cards
+
+const OV_COUNT = 5;
+function miniItem(r, val) {
+  return `<li><div>${repoNameHtml(r.name)}<div class="desc">${esc(r.desc)}</div></div><div class="val">${val}</div></li>`;
+}
+
+function renderOverview(rows) {
+  const base = DATA.baselines["7d"];
+  const trend = base ? rows.filter((r) => r.g7 > 0).sort((a, b) => b.g7 - a.g7).slice(0, OV_COUNT) : [];
+  $("#ov-trend").innerHTML = trend.length
+    ? trend.map((r) => miniItem(r, `<span class="up">+${fmt(r.g7)}</span><small>since ${esc(base.date)}</small>`)).join("")
+    : `<li class="empty-state"><strong>${base ? "No star growth yet" : `Star history started ${esc(DATA.first_snapshot)}`}</strong>` +
+      `<span>${base ? "Nothing in these filters gained stars this week." : "The weekly ranking appears once a few days of star counts are in."}</span></li>`;
+
+  const fresh = rows.filter((r) => daysAgo(r.created) <= 30).sort((a, b) => b.stars - a.stars);
+  $("#ov-new").innerHTML = fresh.slice(0, OV_COUNT).map((r) =>
+    miniItem(r, `★ ${compact(r.stars)}<small>${plural(Math.max(1, daysAgo(r.created)), "day")} old</small>`)).join("") ||
+    `<li class="empty-state"><span>No repositories created in the last 30 days match these filters.</span></li>`;
+  $("#ov-new-all").textContent = `All ${fmt(fresh.length)} →`;
+
+  const top = [...rows].sort((a, b) => b.stars - a.stars).slice(0, OV_COUNT);
+  $("#ov-top").innerHTML = top.map((r) => miniItem(r, `★ ${compact(r.stars)}`)).join("") ||
+    `<li class="empty-state"><span>No repositories match these filters.</span></li>`;
+  $("#ov-top-all").textContent = `All ${fmt(rows.length)} →`;
+}
+
+// ------------------------------------------------------------ pages
+
+const ROUTES = { overview: "", trending: "Trending", new: "New this month", explore: "Explore", stats: "Agents & categories", about: "About the data" };
+let route = "overview";
+
+function currentRoute() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (h in ROUTES) return h;
+  // A bare link with filters (e.g. ?agent=Claude from the README) opens the list.
+  return h === "" && anyFilter() ? "explore" : "overview";
+}
+
+function showRoute(scroll = true) {
+  const prev = route;
+  route = currentRoute();
+  document.querySelectorAll("[data-view]").forEach((el) => { el.hidden = !el.dataset.view.split(" ").includes(route); });
+  document.querySelectorAll("[data-route]").forEach((a) => {
+    if (a.dataset.route === route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  document.title = ROUTES[route] ? `${ROUTES[route]} · Agent Skills Radar` : "Agent Skills Radar";
+  if (route === "overview" && skyGeometry()) updateSkyMatches();
+  if (route === "stats") renderMonths(filtered());
+  if (route !== "overview") hideTip();
+  if (scroll && prev !== route) scrollTo(0, 0);
 }
 
 // ------------------------------------------------------------ controls
@@ -494,6 +562,7 @@ function setupControls() {
   bind("#f-lang", "lang");
   bind("#f-stars", "stars", Number);
   bind("#f-pushed", "pushed", Number);
+  bind("#f-created", "created", Number);
   bind("#f-hide", "hide");
   bind("#f-products", "products");
   const PHONE = matchMedia("(max-width: 700px)");
@@ -517,9 +586,18 @@ function setupControls() {
     state.page = 0;
     renderTable(filtered());
   });
-  $("#f-reset").addEventListener("click", () => {
-    Object.assign(state, { q: "", agent: "", cat: "", lang: "", stars: 0, pushed: 0, hide: false, products: false, page: 0 });
+  const clearAll = () => {
+    Object.assign(state, { q: "", agent: "", cat: "", lang: "", stars: 0, pushed: 0, created: 0, hide: false, products: false, page: 0 });
     syncControls(); update();
+  };
+  $("#f-reset").addEventListener("click", clearAll);
+  $("#lede").addEventListener("click", (e) => { if (e.target.closest("[data-clear]")) clearAll(); });
+  $("#hero-search").addEventListener("submit", (e) => {
+    e.preventDefault();
+    state.q = $("#hero-q").value.trim().toLowerCase();
+    state.page = 0;
+    location.hash = "#/explore";
+    update();
   });
 
   document.querySelectorAll("[data-win]").forEach((b) => b.addEventListener("click", () => {
@@ -553,11 +631,12 @@ function syncControls() {
   $("#f-lang").value = state.lang;
   $("#f-stars").value = state.stars || "";
   $("#f-pushed").value = state.pushed || "";
+  $("#f-created").value = state.created || "";
   $("#f-hide").checked = state.hide;
   $("#f-products").checked = state.products;
-  for (const id of ["#f-agent", "#f-cat", "#f-lang", "#f-stars", "#f-pushed"]) $(id).classList.toggle("active", !!$(id).value);
+  for (const id of ["#f-agent", "#f-cat", "#f-lang", "#f-stars", "#f-pushed", "#f-created"]) $(id).classList.toggle("active", !!$(id).value);
   $("#f-reset").hidden = !anyFilter();
-  const n = ["agent", "cat", "lang", "stars", "pushed", "hide", "products"].filter((k) => state[k]).length;
+  const n = ["agent", "cat", "lang", "stars", "pushed", "created", "hide", "products"].filter((k) => state[k]).length;
   $("#f-count").hidden = !n;
   $("#f-count").textContent = n;
 }
@@ -568,9 +647,10 @@ function update() {
   const rows = filtered();
   renderLede(rows);
   updateSkyMatches();
+  renderOverview(rows);
   renderAgents();
   renderCats();
-  renderMonths(rows);
+  if (route === "stats") renderMonths(rows);
   renderTrending(rows);
   renderRising(rows);
   renderTable(rows);
@@ -593,15 +673,17 @@ fetch("data/repos.json", { cache: "no-cache" })
       $("#star-count").textContent = "★ " + compact(data.self.stars);
       $("#star-count").hidden = false;
     }
-    $("#footer").textContent =
-      `Updated ${updated} from the GitHub search API, refreshed daily. Agents are tagged from repo names, descriptions and topics. Star history since ${data.first_snapshot}.`;
+    $("#footer").textContent = `Updated ${updated} from the GitHub search API, refreshed daily.`;
+    $("#about-updated").textContent = `Updated ${updated}. ${fmt(data.repos.length)} repositories with at least ${data.min_stars} stars, products included.`;
+    $("#about-first").textContent = new Date(Date.parse(data.first_snapshot)).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
     readUrl();
     setupControls();
     await document.fonts?.ready;
-    skyGeometry();
+    showRoute(false);
+    addEventListener("hashchange", () => showRoute());
     setupSky();
     update();
-    revealSky();
+    if (route === "overview") revealSky(); else sky.reveal = 1;
   })
   .catch((e) => {
     $("#lede").textContent = `The data file didn't load (${e.message}). If you opened this page from disk, serve the docs folder over HTTP instead.`;
