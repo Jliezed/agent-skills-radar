@@ -22,7 +22,7 @@
 
 <br>
 
-[![The dashboard: every repository plotted by creation date and stars](docs/assets/dashboard.png)](https://jliezed.github.io/agent-skills-radar/)
+[![The dashboard overview: every repository plotted by creation date and stars, with the trending, newest and most-starred repos below](docs/assets/dashboard.png)](https://jliezed.github.io/agent-skills-radar/)
 
 </div>
 
