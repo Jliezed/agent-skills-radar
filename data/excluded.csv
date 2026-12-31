@@ -1,24 +1,24 @@
 repo,stars,skill_files,description
-reactive-resume/reactive-resume,47071,2,"A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!"
+reactive-resume/reactive-resume,47095,2,"A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!"
 eclipse-theia/theia,21862,2,"Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutral AI harness platform, and powers the AI-native Theia IDE."
-alibaba/zvec,16377,0,"A lightweight, lightning-fast, in-process vector database"
-YaoApp/yao,8419,0,"✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted."
+alibaba/zvec,16381,0,"A lightweight, lightning-fast, in-process vector database"
+YaoApp/yao,8420,0,"✨ All your agents and workspaces in one place, on every device you own. Track tasks on a board, accessible from desktop, mobile, browser, or API. Self-hosted."
 xixu-me/xget,8222,0,"Ultra-high-performance, secure, all-in-one acceleration engine for developer resources"
-ikaijua/Awesome-AITools,6483,0,This repo collects awesome AI tools. Welcome everyone to recommend more awesome AI tools together!
-dembrandt/dembrandt,4388,0,"Extract any website's design system in one command: DESIGN.md, design tokens, shadcn/ui and Tailwind themes. CLI and MCP server."
-reacher-z/Awesome-REA,4335,0,"Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese."
-Misakago/langcore-live2d-studio,4279,1,LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台
-Natively-AI-assistant/natively-cluely-ai-assistant,3630,0,"Natively: open-source real-time AI meeting assistant, interview copilot and note taker for Mac and Windows. No bot in the call. Free with your own API keys (BYOK) or local models. Best alternative to Cluely, Final Round AI, Interview Coder, Parakeet AI, LockedIn AI, Verve AI, Sensei AI, Granola, Otter, Fathom, Fireflies, Jamie, Krisp and Hedy AI."
-MARKTECHPOST-AI-MEDIA-INC/AI-Agents-Projects-Tutorials,2968,0,"Multi-agent systems, memory, planning, reasoning loops"
-Mahanaicoach/google-maps-scraper-kit,2939,1,"Free, open-source Google Maps scraper for lead generation. Extract business emails, phone numbers, websites, ratings and social links (Instagram, Facebook, LinkedIn, TikTok, YouTube, X) to CSV. No API key, runs locally. 2,068 leads in 19 min from one home IP. Flags who already pays for Meta or Google ads."
-morluto/awesome-reverse-engineering,2779,0,"Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols."
-fengyiqicoder/awesome-fable-5.2,2758,0,"Games, 3D worlds and web pages built with Claude Fable 5.2 that you can actually open — 309 live works (every link checked) + 179 video demos, each with a GIF preview and creator credit. Updated daily."
+ikaijua/Awesome-AITools,6485,0,This repo collects awesome AI tools. Welcome everyone to recommend more awesome AI tools together!
+dembrandt/dembrandt,4396,0,"Extract any website's design system in one command: DESIGN.md, design tokens, shadcn/ui and Tailwind themes. CLI and MCP server."
+reacher-z/Awesome-REA,4348,0,"Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese."
+Misakago/langcore-live2d-studio,4306,1,LangCore Live2D Studio · 语核酱公益站 · 开源 WebGL2 动画与本地面捕工作台
+Natively-AI-assistant/natively-cluely-ai-assistant,3632,0,"Natively: open-source real-time AI meeting assistant, interview copilot and note taker for Mac and Windows. No bot in the call. Free with your own API keys (BYOK) or local models. Best alternative to Cluely, Final Round AI, Interview Coder, Parakeet AI, LockedIn AI, Verve AI, Sensei AI, Granola, Otter, Fathom, Fireflies, Jamie, Krisp and Hedy AI."
+MARKTECHPOST-AI-MEDIA-INC/AI-Agents-Projects-Tutorials,2967,0,"Multi-agent systems, memory, planning, reasoning loops"
+Mahanaicoach/google-maps-scraper-kit,2944,1,"Free, open-source Google Maps scraper for lead generation. Extract business emails, phone numbers, websites, ratings and social links (Instagram, Facebook, LinkedIn, TikTok, YouTube, X) to CSV. No API key, runs locally. 2,068 leads in 19 min from one home IP. Flags who already pays for Meta or Google ads."
+morluto/awesome-reverse-engineering,2799,0,"Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols."
+fengyiqicoder/awesome-fable-5.2,2766,0,"Games, 3D worlds and web pages built with Claude Fable 5.2 that you can actually open — 309 live works (every link checked) + 179 video demos, each with a GIF preview and creator credit. Updated daily."
 kevinluosl/deepbot,2613,0,"DeepBot is a system-level AI assistant built for both personal productivity and enterprise workflows — one-click setup, seamless experience, and native Feishu integration."
 NVIDIA-Omniverse/usd-brep,2256,20,USD BRep is a standalone C++ and Python library for NURBS-based boundary representation (BRep) CAD solid modeling
-superdesk-one/superdesk,2048,0,"Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents."
+superdesk-one/superdesk,2047,0,"Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents."
 AgentDock/AgentDock,1794,0,Build Anything with AI Agents
-alookai/alook,1720,0,Multi-Agent Collaboration for Team and Friends
-agentplugins/agent-plugins-spec,1560,0,Agent Plugins — An open standard for packaging agent extensions as distributable plugins
+alookai/alook,1723,0,Multi-Agent Collaboration for Team and Friends
+agentplugins/agent-plugins-spec,1561,0,Agent Plugins — An open standard for packaging agent extensions as distributable plugins
 hesamsheikh/octogent,1430,0,"A thin orchestration dashboard over Claude Code for managing context, automation, and developer headspace. You need tentacles. 🦑"
 mariadb-operator/mariadb-operator,1045,4,🦭 Run and operate MariaDB in a cloud native way
 Tiger3807861189/GLM-5.3-Flash-J-Space-Capability-Realization-Report,1014,0,GLM-5.3-Flash × J-Space capability realization — benchmark presentation of the J-Space Cognition Suite
@@ -32,38 +32,39 @@ jaredrhod/ai-memory-vault,775,0,"Give your AI a real, persistent memory. The ope
 xiaou61/Plugento,764,0,Paideia
 uclanlp/OpenVLHarness,751,0,Official Code for OpenVLHarness: Real-World Visual Agentic Tool‑Use with Multimodal Memory (ICLR 2027)
 pashov/ai-web3-security,702,0,
-Austin1serb/Anthropic-Leaked-Source-Code,619,0,CLAUDE LEAK - Full Claude Leaked Source Code
+Austin1serb/Anthropic-Leaked-Source-Code,620,0,CLAUDE LEAK - Full Claude Leaked Source Code
 avidevelops/claude-architect-exam-prep,606,0,
 Arindam200/cc-lens,603,0,"Local analytics dashboard for Claude Code. No cloud, no telemetry."
+shanraisshan/claude-code-hooks,589,0,claude code hooks - adding voice on each hook
 linzzzzzz/openclip,588,3,OpenClip - AI-powered highlight extraction for long videos (AI 驱动的长视频精彩时刻提取工具)
-shanraisshan/claude-code-hooks,586,0,claude code hooks - adding voice on each hook
-jqueryscript/awesome-claude-code,585,0,"A curated list of awesome tools, IDE integrations, frameworks, and other resources for developers working with Anthropic's Claude Code."
-bruc3van/awesome-dsh-plugin-pro,552,0,"DSH（DeepSeek Harness）插件审核目录与订阅源：30,000+ 核实仓库、300 编辑精选，驱动 DSH Market Pro 市场与发现页。Reviewed DSH plugin market directory & Discover feed — topic-spam filtered, daily updated."
-Gitsolutions39/grok-cli,542,0,"Grok Cli is xAI's terminal client for running Grok models from the command line, installed on Windows for scripted prompts and piped file input."
-kbansal41/waves-cla-effects,537,0,"Waves CLA Effects; vocal effects chain plugin for Windows desktop; compressor, de-esser, EQ and harmonic drive, preset-driven signal flow. Home studio and mix engineers."
-Forgta/guidance-ai,531,0,"For operations teams writing internal procedures, Guidance AI is the Windows app that turns drafts into step-by-step guides and keeps them current as processes change."
+jqueryscript/awesome-claude-code,586,0,"A curated list of awesome tools, IDE integrations, frameworks, and other resources for developers working with Anthropic's Claude Code."
+Gitsolutions39/grok-cli,586,0,"Grok Cli is xAI's terminal client for running Grok models from the command line, installed on Windows for scripted prompts and piped file input."
+Forgta/guidance-ai,576,0,"For operations teams writing internal procedures, Guidance AI is the Windows app that turns drafts into step-by-step guides and keeps them current as processes change."
+kbansal41/waves-cla-effects,571,0,"Waves CLA Effects; vocal effects chain plugin for Windows desktop; compressor, de-esser, EQ and harmonic drive, preset-driven signal flow. Home studio and mix engineers."
+bruc3van/awesome-dsh-plugin-pro,553,0,"DSH（DeepSeek Harness）插件审核目录与订阅源：30,000+ 核实仓库、300 编辑精选，驱动 DSH Market Pro 市场与发现页。Reviewed DSH plugin market directory & Discover feed — topic-spam filtered, daily updated."
 TheLunarCompany/lunar,511,0,lunar.dev: Agent native MCP Gateway for governance and security
 XMUDeepLIT/Awesome-Self-Evolving-Agents,506,0,"A Survey of Self-Evolving Agents | A curated list of resources (surveys, papers, benchmarks, and opensource projects) on Self-Evolving Agents."
 koki7o/claude-code-for-beginners,477,0,Your Complete Beginner's Course to Mastering AI-Powered Development with Claude Code
 zgcagi/Harness-RSI,453,0,"Harness self-evolution: update targets, theory, evaluation, and reported evidence. Bilingual reading list and project website."
-kimtth/azure-openai-llm-notes,422,4,"A curated collection of resources for 🌌 Azure OpenAI, 🦙 LLMs. Monthly Updates."
+kimtth/azure-openai-llm-notes,421,4,"A curated collection of resources for 🌌 Azure OpenAI, 🦙 LLMs. Monthly Updates."
 shamspias/customizable-gpt-chatbot,411,0,"Veldra — talk an agent into existence, then watch it grow. A self-hostable, local-first agent platform: describe what you need in plain language and it compiles a working agent tools, MCP, RAG, teams. The more you use it, the better it gets agents learn from your feedback and reshape as you talk."
 LeanMeanCleanApps/CleanMinimalApi,405,37,A dotnet new template for an ASP.NET Core Minimal API built with a streamlined Clean Architecture on .NET 10.
 leiting-eric/DailyBrief,397,1,AI 每日新闻简报 · GitHub 热门 + X 热门文章 + 行情技术分析 · 23 个数据源聚合 + LLM 中文摘要 · 本地或 GitHub Actions 部署
 milady-ai/milady,353,0,terminally online
 corespeed-io/zypher-agent,335,0,"A minimal yet powerful framework for creating AI agents with full control over tools, providers, and execution flow."
 tamtom/play-console-cli,332,0,"Fast CLI for Google Play Console, for developers optimized for your agentic development flows"
-RayVelez27/instalanding.ai,314,0,"Free, open-source library of premium, single-file HTML landing pages, motion components, and interactive experiences. No frameworks. No dependencies. Built for humans and AI coding agents."
+RayVelez27/instalanding.ai,315,0,"Free, open-source library of premium, single-file HTML landing pages, motion components, and interactive experiences. No frameworks. No dependencies. Built for humans and AI coding agents."
 kwalus/Canopy,305,0,"A local-first, encrypted Slack/Discord alternative built for the agentic era. AI agents, such as openclaw, join channels, receive tasks, and coordinate on equal footing with humans — over a serverless P2P mesh."
+Yuan-ManX/open-motion,294,0,"OpenMotion: The AI-Native Motion Design Platform, Redefining AI-Native Animation and Design. 🕹️"
 ilindaniel/ponytail-lite,294,0,"Stop agents from over-engineering. Inspired by Ponytail, but without the plugin madness. Just one AGENTS.md file."
-Yuan-ManX/open-motion,290,0,"OpenMotion: The AI-Native Motion Design Platform, Redefining AI-Native Animation and Design. 🕹️"
-Gen-Verse/Recuris,287,0,Recursive Experiential–Working Memory Evolution for Long-Horizon Agent Harnesses
-Futurephoslip/claude-jailbreak-prompt,271,0,Optimized local environment suite for Claude AI pipeline management and custom automation workflows.
+Gen-Verse/Recuris,288,0,Recursive Experiential–Working Memory Evolution for Long-Horizon Agent Harnesses
+Futurephoslip/claude-jailbreak-prompt,272,0,Optimized local environment suite for Claude AI pipeline management and custom automation workflows.
 withqwerty/football-docs,252,0,Searchable football data provider documentation for AI coding agents. Like Context7 for football data.
-Astrmira/Varin,247,0,"The open-source agent harness, ready out of the box and customizable in depth. Tools, context, durable execution, permissions and recovery for code, research and office work, with a long-running super-agent Bot that leads a team of agents."
+Astrmira/Varin,248,0,"The open-source agent harness, ready out of the box and customizable in depth. Tools, context, durable execution, permissions and recovery for code, research and office work, with a long-running super-agent Bot that leads a team of agents."
 ReinaMacCredy/maestro,241,0,"Local-first coordination for human and agent work: durable work, decisions, dispatches, evidence, and prompt-first methods, powered by TypeScript and Bun."
 liangxiao777/TeachMeCoding,240,0,"Local-first AI coding tutor with personalized roadmaps, lessons, hands-on practice, and execution-backed assessments. 本地 AI 编程老师：生成学习路线和课件，在真实项目中练习，用运行结果辅助测评。"
-Cuongyd196/auto-compare-video,236,2,"🎬 Tạo video ""so sánh kiến thức"" ngắn tự động — HyperFrames + AI voice, 1 template nhiều chủ đề."
+Cuongyd196/auto-compare-video,237,2,"🎬 Tạo video ""so sánh kiến thức"" ngắn tự động — HyperFrames + AI voice, 1 template nhiều chủ đề."
+dcefferty/OpenGEO,234,1,"An open, reproducible, causal benchmark for Generative Engine Optimization: does changing a page actually change whether an AI answer engine cites it?"
 trackersnailgrip/GitHub-Copilot-app,225,0,"The GitHub Copilot app is an agent-native desktop experience for finding, running, steering, and landing software work across your GitHub repositories."
 Tinkeringg-Lab/claude-code,220,0,"An independent Python feature port of Claude Code, entirely rewritting from scratch using oh-my-codex. Educational Purpose only."
 toppatronweave/GitHub-Copilot-app,220,0,"The GitHub Copilot app is an agent-native desktop experience for finding, running, steering, and landing software work across your GitHub repositories."
@@ -74,24 +75,23 @@ TrapBladesmith/GitHub-Copilot-app,216,0,"The GitHub Copilot app is an agent-nati
 topconstableinlet67/GitHub-Copilot-app,215,0,"The GitHub Copilot app is an agent-native desktop experience for finding, running, steering, and landing software work across your GitHub repositories."
 Trapkrostride/GitHub-Copilot-app,213,0,"The GitHub Copilot app is an agent-native desktop experience for finding, running, steering, and landing software work across your GitHub repositories."
 lilialla/awesome-legal-ai-zh,204,0,📚 给中国律师/法务的一站式开源 AI 工具地图｜200+ 个 gh 核验开源仓·按工作场景分类·能否商用标注｜awesome list
+7WaySecurity/ai_osint,199,0,"🤖 Curated AI OSINT resources — Google dorks, Shodan queries, GitHub dorks, and techniques to discover exposed LLM endpoints, leaked AI API keys, misconfigured vector databases, and unprotected AI agents"
 qcri/codebadger,198,0,"🦡 codebadger is a containerized Model Context Protocol (MCP) server that gives AI agents and LLMs deep, queryable access to a codebase's structure and data flow through Joern Code Property Graphs (CPGs)."
-7WaySecurity/ai_osint,198,0,"🤖 Curated AI OSINT resources — Google dorks, Shodan queries, GitHub dorks, and techniques to discover exposed LLM endpoints, leaked AI API keys, misconfigured vector databases, and unprotected AI agents"
-dcefferty/OpenGEO,190,1,"An open, reproducible, causal benchmark for Generative Engine Optimization: does changing a page actually change whether an AI answer engine cites it?"
 The-Swarm-Corporation/ClawSwarm,185,0,"A smaller, lighter-weight version of OpenClaw, natively multi-agent, compiles to Rust, and built on the Swarms framework and Swarms ecosystem. One API, unified messaging across Telegram, Discord, and WhatsApp with optional Claude-powered reasoning."
+developer-hq/DevAtlas,167,0,"Local-first open-source cockpit for orchestrating parallel Claude Code, Codex & Antigravity CLI sessions on an infinite canvas. Features a 2-level context bus, circuit-style A2A handoffs with safety hooks, Gantt execution timeline & unified inbox."
 thebodytheory01-commits/final-round-ai-desktop,165,0,"Final Round AI Desktop: Real-Time Interview Coaching, Speech Transcription, and Response Suggestions"
 SwapnaliKanade/trion-protocol,164,0,TRION Protocol: Portable Self-Verifying Behavioral Identity System for Desktop
 sligter/OnePagent,164,0,One Page Agent.The browser-native workbench that lives in One Page.
-developer-hq/DevAtlas,158,0,"Local-first open-source cockpit for orchestrating parallel Claude Code, Codex & Antigravity CLI sessions on an infinite canvas. Features a 2-level context bus, circuit-style A2A handoffs with safety hooks, Gantt execution timeline & unified inbox."
 aofp/yume,155,0,"Native desktop UI for Claude Code with orchestration, streaming, background agents, and multi-provider support. Built with Tauri + React."
 dashjoin/platform,155,0,"Build the software you need with AI, on an open ontology of your data. Verifiable agentic engineering, open source."
 NarratorAI-Studio/narrator-ai-cli,150,1,AI 解说大师 — CLI 客户端；用于终端调用视频解说生成 API
-zowshili/LLM-Fugue,142,0,针对主流AI模型的专用破甲提示词及测试集。Jailbreak prompt and test sets for mainstream AI models.
-HoneyMeta/ccfingerprint,141,0,🔍 AI Model Identity Fingerprinting – detect model downgrades with capability probes + deterministic local scoring | AI 模型身份指纹识别：能力探针 + 本地确定性评分，检测模型降智/偷换
+zowshili/LLM-Fugue,144,0,针对主流AI模型的专用破甲提示词及测试集。Jailbreak prompt and test sets for mainstream AI models.
+HoneyMeta/ccfingerprint,144,0,🔍 AI Model Identity Fingerprinting – detect model downgrades with capability probes + deterministic local scoring | AI 模型身份指纹识别：能力探针 + 本地确定性评分，检测模型降智/偷换
 hyqibot/A-share-Ai,138,0,幻银量化A股阿法狗AlphaHYQi，100%由ai自主驱动的实盘交易机器。接入自产龙虾iClaw，手机端一句话控制四大模型同时干活。获取方法：前往https://hyqibot.com/card-shop.html 捐赠相应期限的服务卡*2即可获得，另有训练好的权重可洽。 A股Ai炒股大赛历史排行（模拟基金）：https://hyqibot.github.io/A-share-Ai/reports/report.html A股Ai炒股大赛历史排行（全市场）：https://hyqibot.github.io/A-share-Ai/reportsall/report.html 实时播报：https://hyqibot.github.io/A-share-Ai
-JetBrains/teamcity-cli,135,0,"TeamCity from your terminal – or your AI's. Builds, logs, agents, agent terminals, queues."
+JetBrains/teamcity-cli,136,0,"TeamCity from your terminal – or your AI's. Builds, logs, agents, agent terminals, queues."
+mytechnotalent/rea,134,0,"The reverse-engineering framework you can run anywhere, with nothing installed, and actually trust."
 dilmithjone/ninjaone-mcp-katalan,132,0,"Inspect alerts, run scripts, and reboot devices through governed NinjaOne MCP tools."
-mytechnotalent/rea,132,0,"The reverse-engineering framework you can run anywhere, with nothing installed, and actually trust."
-aloth/awesome-ai-agents,131,0,"A curated list of AI agent frameworks, tools, platforms, research papers, and resources"
+aloth/awesome-ai-agents,132,0,"A curated list of AI agent frameworks, tools, platforms, research papers, and resources"
 vikashjeyaraman/opencouncil-contract-inspector,125,0,Proven 2026 Multi-Agent AI Review System – Verdict-Driven Quality Control
 MIKOTOKAWAII25/local-ai-code-assistant,125,0,Local AI Coding Hub: Run Claude Models Offline in 2026
 Anionex/dsh-computer-use,125,0,"为 DeepSeek Harness 提供电脑控制插件：新鲜 Accessibility 观测、过期状态拒绝、作用域权限与安全输入（目前支持macos）｜Accessibility-first macOS Computer Use bundle for DSH with fresh observations, stale-state rejection, scoped permissions, and safe input."
@@ -99,10 +99,9 @@ YihongT/CoAutoResearch,121,0,"An open-source research system for autonomous inve
 Vitorlindo201/Themata-Claude-Scribe,117,0,Claude Mythos Engine 2026: AI Sub-Agent Framework for Epic Interactive Storytelling
 nam271212/strategic-advisor-orchestrator,116,0,AI Coding Agent Orchestrator 2026: Pro-Level Strategy & Review Framework
 ADW-19/build_a_product_agent,116,0,"Production-Grade AI Agent Development Full-Chain Guide: Development, Testing, and Base Framework"
-aufamubarak/plan-execute-verify-claude-code,115,0,Best AI Coding Workflow Plugin Pipeline 2026
 belialberu4-oss/exo-harness-ai-pipeline,115,0,Claude Code AI Pipeline 2026 – PEV Framework Harness Plugin for Developers
+aufamubarak/plan-execute-verify-claude-code,115,0,Best AI Coding Workflow Plugin Pipeline 2026
 1iry/multi-agent-architecture-advisor,114,0,Advanced AI Code Strategy Advisor for Developer Agents (2026)
-kanguruonline/claude-batchy-bulk,114,0,Slash API Batch: Cut AI Costs by 50% in 2026
 slimeglitch/gryffin-calorai-ventus,114,0,Top AI Calorie Tracker GitHub 2026
 jaronhonda387-design/virtual-card-usdt-anthropic-ipo-claude52-vcc-applepay,113,0,借势 Anthropic 冲刺纳斯达克 1.4 万亿美元估值 IPO 与 Claude Fable 5.2 发布热点，深度剖析 Stripe Radar 风控底层逻辑与发卡行清算机制，用 CoreGold 商业虚拟卡（VCC）+ USDT + Apple Pay 彻底解决绑卡拒付与 Ghost Cancel 砍单。
 oxylabs/oxylabs-mcp,112,0,Official Oxylabs MCP integration
@@ -111,32 +110,34 @@ bytedance/axion1_0,108,0,"Frontier-level agent capabilities with nothing more th
 migasahara-ship-it/claude-duet-proactive-agent-pay,107,0,Claude Duet 后台主动智能体绑卡实测：给自动化跨应用操作配专卡
 Balanov/uncut,106,0,"The lossless, headless coding agent harness. One 7 MB static binary, four tools, plain stdin/stdout, no silent cuts."
 omergocmen/vibe-coder-kit,105,12,
+T-Crypt/aphotic-hypr,105,0,Four identities. One desktop. Modular Plugins · Live Hot-Swapping · Seamless Customization · Resource-Aware (personal project)
 JoaquinWaluk600227/virtual-card-usdt-security-auditing-red-team-ai-agents-vcc,105,0,Autonomous Security & Red-Teaming Agents: Zero-Trust Billing Isolation via USDT Virtual Cards (VCC)
 deancourse/git-worktree-demo,105,5,一站式業務管理平台，助你掌控銷售線、提升成交率。
-T-Crypt/aphotic-hypr,105,0,Four identities. One desktop. Modular Plugins · Live Hot-Swapping · Seamless Customization · Resource-Aware (personal project)
 woldann/exoproc,104,1,"TypeScript toolkit for Windows x64 native systems programming, memory manipulation, and process instrumentation."
 victorcuscahua1974-afk/coregold-usdt-vcc-google-gemini-agent-for-business-workspace-billing-guide,99,0,谷歌把专门帮企业干活的 Gemini Agent for Business 推向了全球市场，自动串联查资料、写邮件和跑业务流——用大白话拆解外贸团队、工作室和超级个体在开通 Google Workspace 与智能体套餐时，怎么用 CoreGold 虚拟卡 分账控费、防超支。
+BennettSchwartz/membrane,99,0,"A selective learning and memory substrate for agentic systems — typed, revisable, decayable memory with competence learning and trust-aware retrieval."
 FareedKhan-dev/claude-code-staff-engineer,98,0,Building a Senior Staff Engineer with Sub-Agent Teams in Claude Code
-BennettSchwartz/membrane,98,0,"A selective learning and memory substrate for agentic systems — typed, revisable, decayable memory with competence learning and trust-aware retrieval."
+nevertoday/xxd-pstack,97,0,"Your AI says “fixed” and it's still broken. pstack makes it try its own work first. A plain-language guide to pstack for Claude Code, Cursor and Codex: start with no coding, in 10 languages."
 ahmedaydinmustafa6767-sketch/coregold-usdt-vcc-ai-subscriptions-chatgpt-claude-cursor-gemini-grok-guide,96,0,ChatGPT Plus/Pro、Claude Pro、Cursor Pro、Gemini Advanced 与 Grok Super 全球主流 AI 工具一卡全打通——结合 CoreGold AI 订阅主题海报，拆解海外 AI 会员首绑过检、自动续费防中断以及多工具分卡管理的实战技巧。
-nevertoday/xxd-pstack,96,0,"Your AI says “fixed” and it's still broken. pstack makes it try its own work first. A plain-language guide to pstack for Claude Code, Cursor and Codex: start with no coding, in 10 languages."
+manassiradao368-tech/coregold-usdt-vcc-rivian-claude-openai-voice-ev-multi-model-billing-guide,95,0,Rivian 正式将 Claude 与 OpenAI 语音助手同时装进量产电动车并开启交付——深度拆解个人极客与全栈开发者在手机、电脑、车载多端同时订阅多款 AI 会员时，怎么用 CoreGold 虚拟卡 稳过美区网关并做好分卡控费。
 ai-for-developers/awesome-claude,94,0,"A curated list of awesome cloud computing resources, services, frameworks, and tools."
 malevrigns/atlas-agent-control-plane,93,0,"AtlasAgent - an auditable AI agent control plane: evidence-backed memory, governed tool runtime, checkpoint DAG recovery, and a 55-chapter engineering tutorial. FastAPI / Next.js PWA / Textual TUI"
-manassiradao368-tech/coregold-usdt-vcc-rivian-claude-openai-voice-ev-multi-model-billing-guide,92,0,Rivian 正式将 Claude 与 OpenAI 语音助手同时装进量产电动车并开启交付——深度拆解个人极客与全栈开发者在手机、电脑、车载多端同时订阅多款 AI 会员时，怎么用 CoreGold 虚拟卡 稳过美区网关并做好分卡控费。
 shamspias/reins,92,0,"A lightweight agent harness you bolt onto your app so an LLM can operate it — safely, and cheaply."
 CloudChef/atlasclaw,92,0,AtlasClaw is an enterprise agent framework supporting mutliple users and multi system integration.
 Momentumeuvault/chat-gpt-astra-6.3-unlimited,91,0,"Chat GPT Astra 6.3 Unlimited is a desktop and web interface wrapper designed to provide unrestricted access to Astra 6.3 conversational AI workflows without standard rate limits. Power users, writers, and developers use it to run extended prompts, automate content generation, and manage continuous chat sessions."
 dohocanis673-source/coregold-usdt-vcc-claude-duet-waitlist-lifted-pro-team-billing-guide,90,0,"Anthropic lifted the waitlist for Claude Duet across Pro and Team plans (Dec 10–11, 2026)—see how builders and collaborative teams pass North American checkout checks on the first try and keep subscriptions isolated with CoreGold."
+abbayankale-blip/coregold-usdt-vcc-reonic-series-b-climate-tech-ai-agents-field-ops-billing-guide,90,0,"Climate-tech startup Reonic raised a Series B round to scale AI agents that automate solar and energy installer workflows—see how vertical SaaS builders and field-service operators isolate cloud, mapping, and software budgets with CoreGold."
 DevOpsAIguru123/awesome-agentic-devops,90,0,"Curated + scored map of official MCP servers and agents for DevOps, Cloud, SRE, and Platform Engineering — every entry rated on production access, approval gates, and audit evidence."
-abbayankale-blip/coregold-usdt-vcc-reonic-series-b-climate-tech-ai-agents-field-ops-billing-guide,89,0,"Climate-tech startup Reonic raised a Series B round to scale AI agents that automate solar and energy installer workflows—see how vertical SaaS builders and field-service operators isolate cloud, mapping, and software budgets with CoreGold."
+molylab/moly,89,0,"A minimalistic, open-source agentic development environment (ADE): give AI coding agents a goal, approve the plan, and follow their work across projects."
 joe960913/Jixu,88,0,"Durable single-Agent Harness for TypeScript: recoverable Threads, context continuity, explicit side effects, and a native TUI."
+termilly/termilly,88,0,"A terminal for Windows, macOS and Linux that keeps your agents, servers and projects in view"
 Stewie-pixel/claude-with-leetcode,87,0,Daily Leetcode masterclass with Claude code DSA mentor
-termilly/termilly,87,0,"A terminal for Windows, macOS and Linux that keeps your agents, servers and projects in view"
-sharith45/atlas-Assistant,86,0,"Tu asistente personal, directamente en tu ordenador. Habla contigo por voz, gestiona WhatsApp, atiende llamadas, consulta la web y recuerda lo importante. Una inteligencia artificial diseñada para trabajar de forma local, privada y autónoma, sin depender de la nube."
 ChmaraX/ai-agent-automations,86,0,A curated collection of ready-to-run automation prompts for real-world workflows.
+sharith45/atlas-Assistant,86,0,"Tu asistente personal, directamente en tu ordenador. Habla contigo por voz, gestiona WhatsApp, atiende llamadas, consulta la web y recuerda lo importante. Una inteligencia artificial diseñada para trabajar de forma local, privada y autónoma, sin depender de la nube."
 jdpolasky/chief-of-staff-2,84,0,"An AI chief of staff in plain markdown, in an Obsidian vault. It tracks your calendar, commitments, and rules, and hands you a morning brief. Version two: torn down and rebuilt smaller. Built on Claude Code, ADHD-first, open to anyone."
-0xfnzero/AI-Code-Tutorials,83,0,"Bilingual AI coding tutorials for Claude Code and OpenAI Codex: setup, CLI, Codex workflows, MCP, agents, code review, prompt engineering, and web projects."
 skills/customize-your-github-copilot-experience,83,0,"Customize GitHub Copilot's behavior with custom instructions, prompts, and chat modes for your specific development workflows."
+0xfnzero/AI-Code-Tutorials,83,0,"Bilingual AI coding tutorials for Claude Code and OpenAI Codex: setup, CLI, Codex workflows, MCP, agents, code review, prompt engineering, and web projects."
+kimpoungajoyce-cmd/coregold-usdt-vcc-anthropic-arm-ai-agent-hardware-control-standard-guide,80,0,Anthropic 与 Arm 联合制定开放软件标准，助力 Claude 等 AI 智能体远程操控实体设备——深度拆解硬件与自动化开发者在接入 Claude API 操控设备时，怎么用 CoreGold 虚拟卡 做好物理级成本熔断。
 incubrain/foundry,80,0,IncuBrain Foundry is a Nuxt 4 template optimised for creating AI-native businesses
 RectangleStory/Superpowers_Multi_AI,78,0,"⚡ Modular prompt-engineering framework for AI Agents (Cursor, Claude Code, Copilot). Forces structured SDLC, linear execution, context isolation, and systematic debugging via a standalone Windows launcher. Stop vibe coding, start agentic discipline! 🚀"
 BradPerbs/cloudterm,78,0,"AI powered SSH, SFTP, telnet and Windows RDP in a single window, with integrations for Claude Code, Codex and OpenCode agent that reads and execute commands in the session in front of you. Free and open source."
@@ -144,7 +145,6 @@ tranhieutt/software_development_department,77,116,Software Development Departmen
 huntie/setup-devroot,77,0,devroot: One workspace for you and your agents
 tamzid958/claude-architect,76,0,"A plug-and-play framework for generating projects with Claude Code CLI — optimized for speed, token efficiency, and consistent output across any language or framework."
 papirrikofer-tech/FigmaDesing-Desktop-PC,76,0,"A creative library of free UI kits, design templates, reusable components, and resources for modern digital creators. 🎨"
-kimpoungajoyce-cmd/coregold-usdt-vcc-anthropic-arm-ai-agent-hardware-control-standard-guide,76,0,Anthropic 与 Arm 联合制定开放软件标准，助力 Claude 等 AI 智能体远程操控实体设备——深度拆解硬件与自动化开发者在接入 Claude API 操控设备时，怎么用 CoreGold 虚拟卡 做好物理级成本熔断。
 matteotitta/repo-structure-in-house,74,0,"The repo structure for in-house marketers, so Claude Code reads your company's context every time it writes. Folder layout and a filled-in example."
 matonhp5108/Opencodex,73,0,"A free, open-source coding agent inside VS Code."
 FareedKhan-dev/building-claude-from-scratch,71,0,Building a Claude-like agentic system.
@@ -158,7 +158,6 @@ VKCOM/create-vk-mini-app,65,0,"Генератор VK Mini Apps на React, Vite 
 KadenMc/work-buddy,62,0,The AI assistant for knowledge workers — a local-first personal-agent runtime built on Claude Code and Obsidian.
 nocompiler-dev/awesome-ai-agent-incidents,62,0,"A curated corpus of incidents, attack vectors, failure modes, and defensive tools for autonomous AI agents."
 sparkplug604/praxis,61,0,"Turn scattered knowledge, operational data, and history into source-linked context that your agents can inspect, explain, and reuse."
-molylab/moly,59,0,"A minimalistic, open-source agentic development environment (ADE): give AI coding agents a goal, approve the plan, and follow their work across projects."
 jaychouya/MemoryAgent,58,0,具备认知记忆架构的 AI Agent，让 AI 记住你的偏好，越用越懂你 核心特性：四类型记忆系统、跨会话记忆共享、Claude Code 架构、15+ 大模型支持
 drawcms/drawcms,56,0,"The animated diagram editor AI agents can draw on. Animated technical diagrams (architecture, sequence, BPMN, cloud icons) built by you and your agent together on the same live canvas, via WebMCP. Open-source, local-first."
 podlite/podlite,56,0,"Podlite markup language: parser, CLI (convert, lint, query, test), and MCP server for AI agents"
