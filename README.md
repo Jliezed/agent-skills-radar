@@ -34,28 +34,28 @@ Skills are spreading fast: thousands of repos for Claude Code, Codex, Gemini, Cu
 
 <!-- live:start -->
 <table><tr>
-<td align="center" width="25%">📦<br><b><big>3,612</big></b><br><sub>repos with 50+ stars</sub></td>
+<td align="center" width="25%">📦<br><b><big>3,639</big></b><br><sub>repos with 50+ stars</sub></td>
 <td align="center" width="25%">⭐<br><b><big>6.9M</big></b><br><sub>stars in total</sub></td>
-<td align="center" width="25%">🤖<br><b><big>3,002</big></b><br><sub>target Claude</sub></td>
-<td align="center" width="25%">🌱<br><b><big>217</big></b><br><sub>new in the last 30 days</sub></td>
+<td align="center" width="25%">🤖<br><b><big>3,021</big></b><br><sub>target Claude</sub></td>
+<td align="center" width="25%">🌱<br><b><big>223</big></b><br><sub>new in the last 30 days</sub></td>
 </tr></table>
 
-<sub>🕒 Updated January 1, 2027</sub>
+<sub>🕒 Updated January 2, 2027</sub>
 
-### 🔥 Trending: most stars gained in the last 5 days
+### 🔥 Trending: most stars gained in the last 6 days
 
 | | Repository | What it does | Gained | Stars |
 |:-:|---|---|--:|--:|
-| 🥇 | [**0x0funky/agent\-sprite\-forge**](https://github.com/0x0funky/agent-sprite-forge) | Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole… | 📈 +7,554 | ⭐ 16.4K |
-| 🥈 | [**morluto/rea**](https://github.com/morluto/rea) | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to na… | 📈 +6,276 | ⭐ 518.9K |
-| 🥉 | [**DeadInternetStudios/wet\-pixels**](https://github.com/DeadInternetStudios/wet-pixels) | Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any ga… | 📈 +4,737 | ⭐ 4,737 |
-| 4 | [**shinyobjectz/raea**](https://github.com/shinyobjectz/raea) | Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games… | 📈 +3,498 | ⭐ 10.1K |
-| 5 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | 📈 +3,242 | ⭐ 134.9K |
-| 6 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the c… | 📈 +2,995 | ⭐ 223.5K |
-| 7 | [**heygen\-com/hyperframes**](https://github.com/heygen-com/hyperframes) | Open\-source AI video editor: edit your footage, create and remake any video with Claude C… | 📈 +2,955 | ⭐ 117.9K |
-| 8 | [**Leonxlnx/cinetic**](https://github.com/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | 📈 +2,852 | ⭐ 17.2K |
-| 9 | [**fournarin/claymation**](https://github.com/fournarin/claymation) | Draw something and it comes alive in clay. A stop\-motion clay kit for three.js, with a sk… | 📈 +2,178 | ⭐ 2,228 |
-| 10 | [**PopostAI/popost**](https://github.com/PopostAI/popost) | Remake viral videos and image posts with AI agents. Turn links from 10\+ platforms, includ… | 📈 +2,138 | ⭐ 14.2K |
+| 🥇 | [**0x0funky/agent\-sprite\-forge**](https://github.com/0x0funky/agent-sprite-forge) | Agent skills that make 2D game assets: pixel art characters, spritesheets, character anim… | 📈 +8,073 | ⭐ 17K |
+| 🥈 | [**morluto/rea**](https://github.com/morluto/rea) | Reverse engineer anything, Reimagine everything. RE anything from app behavior down to na… | 📈 +7,503 | ⭐ 520.1K |
+| 🥉 | [**DeadInternetStudios/wet\-pixels**](https://github.com/DeadInternetStudios/wet-pixels) | Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any ga… | 📈 +5,717 | ⭐ 5,717 |
+| 4 | [**shinyobjectz/raea**](https://github.com/shinyobjectz/raea) | Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games… | 📈 +3,963 | ⭐ 10.6K |
+| 5 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | Makes your AI agent think like the laziest senior dev in the room. The best code is the c… | 📈 +3,662 | ⭐ 224.2K |
+| 6 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) | The design vocabulary for your coding agent. Steer with polish and bolder, review with cr… | 📈 +3,628 | ⭐ 135.3K |
+| 7 | [**heygen\-com/hyperframes**](https://github.com/heygen-com/hyperframes) | Open\-source AI video editor: edit your footage, create and remake any video with Claude C… | 📈 +3,582 | ⭐ 118.6K |
+| 8 | [**Leonxlnx/cinetic**](https://github.com/Leonxlnx/cinetic) | Cinematic launch films and motion design from code, directed by your coding agent. | 📈 +3,198 | ⭐ 17.5K |
+| 9 | [**PopostAI/popost**](https://github.com/PopostAI/popost) | Remake viral videos and image posts with AI agents. Turn links from 10\+ platforms, includ… | 📈 +2,421 | ⭐ 14.5K |
+| 10 | [**tt\-a1i/archify**](https://github.com/tt-a1i/archify) | Turn any idea, plan, or codebase into an interactive diagram or one\-page answer: 10 diagr… | 📈 +2,393 | ⭐ 117.1K |
 <!-- live:end -->
 
 <div align="center">
